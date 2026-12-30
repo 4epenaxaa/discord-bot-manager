@@ -374,7 +374,7 @@ app.once("browser-window-created", (_, win) => {
     }
   });
 });
-const base = process.env.DBM_PORTABLE_TEST
+const base = process.env.DBM_PACKAGED_TEST
   ? join(
       __dirname,
       "..",

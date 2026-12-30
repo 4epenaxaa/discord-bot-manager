@@ -74,7 +74,7 @@ app.on("browser-window-created", (_, win) => {
   });
 });
 require(
-  process.env.DBM_PORTABLE_TEST
+  process.env.DBM_PACKAGED_TEST
     ? "../release/" +
         require("../package.json").version +
         "/Discord Bot Manager/resources/app/dist/desktop/main.js"
