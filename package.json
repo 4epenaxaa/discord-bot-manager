@@ -29,6 +29,8 @@
     "smoke": "node --check tests/overview-smoke.cjs && node tests/run-smoke.cjs",
     "server": "tsc && node scripts/server.cjs",
     "installer": "npm run package:windows && node scripts/installer.cjs",
+    "installer:prepare": "npm run package:windows && node scripts/installer.cjs --prepare",
+    "installer:finish": "node scripts/finish-installer.cjs",
     "package:windows": "npm run build && node scripts/package-windows.cjs"
   },
   "private": true,

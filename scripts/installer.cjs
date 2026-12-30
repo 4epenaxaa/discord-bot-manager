@@ -1,15 +1,20 @@
 const fs = require("node:fs"),
-  crypto = require("node:crypto"),
   path = require("node:path"),
   { execFileSync } = require("node:child_process");
 const { version, productName } = require("../package.json");
+const prepare = process.argv[2] === "--prepare";
 const dir = path.resolve("release", version),
   app = path.join(dir, productName),
-  exe = path.join(dir, "DBM-Setup-" + version + ".exe");
+  exe = path.join(
+    prepare ? path.resolve("work", "unsigned") : dir,
+    "DBM-Setup-" + version + ".exe",
+  );
 const zip = path.resolve("work", "payload030.zip"),
   remove = path.join(app, "Uninstall.exe");
-const key = fs.readFileSync(process.env.DBM_SIGN_KEY || "work/sign.pem");
-const { checkUpdate } = require("../dist/desktop/update");
+const key = prepare
+  ? null
+  : fs.readFileSync(process.env.DBM_SIGN_KEY || "work/sign.pem");
+fs.mkdirSync(path.dirname(exe), { recursive: true });
 const compile = (file, ...args) =>
   execFileSync(
     path.join(
@@ -39,6 +44,8 @@ fs.writeFileSync(
   "work/Build.cs",
   '[assembly:System.Reflection.AssemblyVersion("' +
     version +
+    '")] [assembly:System.Reflection.AssemblyProduct("Discord Bot Manager")] [assembly:System.Reflection.AssemblyTitle("Discord Bot Manager Setup")] [assembly:System.Reflection.AssemblyInformationalVersion("' +
+    version +
     '")] class Build {public const string Value="' +
     version +
     '";}',
@@ -66,24 +73,12 @@ try {
   fs.rmSync(remove, { force: true });
   fs.rmSync(zip, { force: true });
 }
-async function sign() {
-  const hash = crypto.createHash("sha256");
-  for await (const part of fs.createReadStream(exe)) hash.update(part);
-  const proof = crypto
-    .sign(
-      null,
-      Buffer.from("DBM-win-x64:" + version + ":" + hash.digest("hex")),
-      key,
-    )
-    .toString("base64");
-  fs.writeFileSync(exe + ".sig", JSON.stringify({ version, proof }));
-  if ((await checkUpdate(exe, exe + ".sig", "0.0.0")) !== version)
-    throw Error("version");
-  console.log("Signature OK", exe);
+if (prepare) {
   execFileSync(exe, ["/test"], { windowsHide: true, stdio: "inherit" });
-  console.log("Installer self-test OK");
+  console.log("Prepared for Authenticode", exe);
+} else {
+  require("./update-signature.cjs")(exe, key).catch((e) => {
+    console.error(e);
+    process.exitCode = 1;
+  });
 }
-sign().catch((e) => {
-  console.error(e);
-  process.exitCode = 1;
-});
