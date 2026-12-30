@@ -11,11 +11,7 @@
 1. Запустите **DBM-Setup-1.0.0.exe**. Для обычной установки достаточно этого файла. Серверный архив нужен только для ручной установки на Linux.
 2. Откройте **Discord Bot Manager** из меню «Пуск».
 
-Установщик не подписан сертификатом Windows Authenticode. Если Windows показывает предупреждение, проверьте источник загрузки и сравните SHA-256 файла со значением в [SHA256SUMS.txt](https://github.com/4epenaxaa/discord-bot-manager/releases/download/v1.0.0/SHA256SUMS.txt). В PowerShell из папки загрузки выполните
-
-```powershell
-Get-FileHash .\DBM-Setup-1.0.0.exe -Algorithm SHA256
-```
+Установщик не подписан сертификатом Windows Authenticode. Скачивайте его только со [страницы выпусков проекта на GitHub](https://github.com/4epenaxaa/discord-bot-manager/releases).
 
 ## Первый запуск
 
