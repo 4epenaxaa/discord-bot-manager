@@ -1,0 +1,67 @@
+[data-theme="amoled"] {
+  --bg: #000;
+  --side: #080809;
+  --rail: #000;
+  --card: #111114;
+  --line: #27272c;
+}
+.workspace {
+  isolation: isolate;
+  position: relative;
+  font-size: var(--type);
+  overflow: hidden;
+}
+.workspace:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--wall) center/cover;
+  filter: blur(var(--blur));
+  opacity: calc(100% - var(--wash));
+}
+.workspace
+  :is(
+    .settings20 > section,
+    .themeTools,
+    .serverPages .modbox,
+    .backups details,
+    .access16 article
+  ) {
+  padding: var(--pad);
+}
+.workspace .themes {
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+}
+.toolsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 16px;
+}
+.toolsGrid label {
+  min-width: 0;
+  margin: 0;
+}
+.toolsGrid input,
+.toolsGrid select {
+  display: block;
+  width: 100%;
+  margin-top: 9px;
+  accent-color: var(--accent);
+}
+.toolsGrid input[type="color"] {
+  height: 42px;
+  padding: 4px;
+}
+.toolsGrid input[type="range"] {
+  padding: 6px 0;
+}
+.workspace .themeTools input[type="file"] {
+  max-width: 100%;
+}
+
+@media (max-width: 850px) {
+  .workspace .workspaceTop strong {
+    display: none;
+  }
+}

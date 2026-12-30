@@ -1,0 +1,75 @@
+.access16 > header,
+.access16 > footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 20px;
+  background: var(--side);
+  gap: 10px;
+}
+.access16 > main {
+  display: grid;
+  grid-template-columns: minmax(190px, 29%) 1fr;
+  padding: 0;
+  overflow: hidden;
+}
+.access16 section {
+  overflow: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 16px;
+}
+.access16 section:first-child {
+  background: var(--rail);
+}
+.access16 section:first-child button {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+.access16 button {
+  background: var(--card);
+  color: var(--text);
+  padding: 9px;
+  margin: 3px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+.access16 button:is(:hover, [aria-pressed="true"]),
+.access16 footer button {
+  background: var(--tint);
+  color: var(--ink);
+  border-color: var(--accent);
+}
+.access16 details {
+  margin: 12px 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.access16 summary {
+  cursor: pointer;
+  color: var(--ink);
+}
+.access16 label {
+  display: block;
+  margin: 10px 0;
+  color: var(--muted);
+}
+.access16 :is(input, textarea, select) {
+  width: 100%;
+  display: block;
+  padding: 8px;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin: 6px 0;
+}
+.access16 p {
+  overflow-wrap: anywhere;
+}
+.access16 output {
+  overflow-wrap: anywhere;
+}

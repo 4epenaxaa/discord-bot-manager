@@ -1,0 +1,110 @@
+.workspace {
+  --space: clamp(14px, 1.35vw, 25px);
+  --railWidth: clamp(70px, 6vw, 98px);
+  --navWidth: clamp(200px, 16vw, 260px);
+  grid-template-columns: var(--railWidth) var(--navWidth) minmax(0, 1fr);
+  grid-template-rows: clamp(56px, 4.6vw, 76px) minmax(0, 1fr);
+}
+.workspace[data-theme="dark"] {
+  --bg: #191923;
+  --rail: #14141f;
+  --side: #1d1d28;
+  --card: #252532;
+  --line: #393946;
+}
+.workspaceTop,
+.guildSelect,
+.connection,
+.connection span,
+.dashHeading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#serverSlot {
+  flex: 1;
+  min-width: 0;
+}
+.guildSelect {
+  margin: 0 12px;
+  border-left: 1px solid var(--line);
+  padding-left: 22px;
+  color: var(--muted);
+}
+.guildSelect select,
+.dashHeading select {
+  font: inherit;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 8px 12px;
+  margin: 0;
+  width: auto;
+  max-width: 70%;
+  cursor: pointer;
+}
+
+.workspace.compact {
+  --navWidth: 68px;
+}
+
+.workspace > main {
+  padding: var(--space);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.workspace > main > article {
+  max-width: 1560px;
+}
+.workspace .botPanel {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+}
+.connection {
+  margin-top: 7px;
+  flex-wrap: wrap;
+  font-size: clamp(14px, 1.15vw, 19px);
+  gap: 8px;
+}
+.connection span {
+  border-left: 1px solid var(--line);
+  padding-left: 1vw;
+  margin-left: 0.4vw;
+  gap: 8px;
+}
+.connection span svg {
+  width: 19px;
+  height: 19px;
+}
+.connection .online {
+  color: color-mix(in srgb, #39db78 70%, var(--text));
+}
+.workspace[data-theme="light"] .online {
+  color: #197342;
+}
+
+.dashHeading {
+  width: 100%;
+  padding: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+}
+.dashHeading h2 {
+  flex: 1;
+  color: var(--text);
+  font-size: clamp(18px, 1.5vw, 25px);
+}
+.dashHeading select {
+  font-size: 14px;
+}
+
+.workspace [id^="module-"] {
+  scroll-margin: 16px;
+}
+.workspace [id^="module-"]:has(> details[open]) {
+  border-radius: 10px;
+}

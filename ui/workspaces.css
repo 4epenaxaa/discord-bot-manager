@@ -1,0 +1,569 @@
+.workspace.app
+  :is(
+    .taskColumns,
+    .statCharts,
+    .lookGrid,
+    .archiveFields,
+    .localSettings,
+    .installLayout,
+    .diagnosticGrid
+  ) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+  min-width: 0;
+}
+.workspace.app
+  :is(
+    .taskPanel,
+    .localSettings > section,
+    .lookGrid > section,
+    .backupOverview > div,
+    .installGuide,
+    .checkActions,
+    .checkResults,
+    .statCharts > .modbox,
+    .themeTools,
+    .intentRows > div,
+    .channelStrip,
+    .projectShelf .projectRow,
+    .tokenSetup,
+    .setup20,
+    .inviteCard,
+    .archiveHeading,
+    .hostForm
+  ) {
+  background: var(--card);
+  border: none;
+  box-shadow: none;
+  border-radius: 18px;
+  padding: 20px;
+  min-width: 0;
+  margin: 0;
+}
+.workspace.app
+  :is(
+    .taskPanel,
+    .checkActions,
+    .checkResults,
+    .installGuide,
+    .hostForm,
+    .lookGrid > section,
+    .localSettings section
+  )
+  :is(h2, h3) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  margin: 0 0 14px;
+  color: var(--text);
+}
+.workspace.app
+  :is(.taskPanel h3, .checkResults, .dashHeading, .installGuide, .channelStrip)
+  svg {
+  color: var(--desk);
+  flex-shrink: 0;
+}
+.workspace.app :is(.mod11:not(.ranking), .music, .serverInstall).modulePage {
+  background: none;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+}
+.workspace.app .mod11 > .taskColumns > .taskPanel:last-child:nth-child(odd) {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+  align-items: center;
+}
+.workspace .mod11 .taskPanel :is(h3, small) {
+  grid-column: 1/-1;
+}
+.workspace.app :is(.taskPanel, .localSettings, .installGuide, .peopleContent) p,
+.workspace .purposeText {
+  margin: 10px 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.workspace.app
+  :is(.taskPanel, .localSettings, .peopleContent, .inviteCard)
+  :is(.check, .check17) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  margin: 0;
+}
+.workspace.app
+  :is(.taskPanel, .localSettings, .peopleContent, .inviteCard)
+  :is(.check, .check17)
+  input[type="checkbox"] {
+  order: 1;
+  flex-shrink: 0;
+}
+.workspace.app
+  :is(
+    .channelStrip,
+    .setupHint,
+    .backupActions,
+    .archiveHeading,
+    .intentRows > div,
+    .setupProgress,
+    .localActions
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.workspace.app .setupHint {
+  padding: 14px 18px;
+  background: var(--card);
+  border-radius: 16px;
+  margin-bottom: 16px;
+  justify-content: space-between;
+}
+.workspace .setupHint button {
+  color: var(--desk);
+}
+.workspace.app :is(.inlineEditor.access16, .inlineEditor.access16 > main) {
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.workspace.app .inlineEditor.access16 {
+  height: max(470px, calc(100dvh - 255px));
+  gap: 12px;
+}
+.workspace.app .inlineEditor.access16 > main {
+  gap: 16px;
+  grid-template-columns: clamp(205px, 21vw, 268px) minmax(0, 1fr);
+}
+.workspace.app .inlineEditor.access16 > main > section {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 18px;
+  border: 0;
+  min-width: 0;
+}
+.workspace.app .inlineEditor.access16 > main > section:first-child {
+  padding: 12px;
+  background: var(--side);
+}
+.workspace.app .inlineEditor.access16 > main > section:first-child button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 9px;
+  padding: 10px 12px;
+  width: 100%;
+  margin: 1px 0;
+  border-radius: 10px;
+  border: none;
+  background: none;
+  line-height: 1.4;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.workspace.app
+  .inlineEditor.access16
+  > main
+  > section:first-child
+  button:is(:hover, [aria-pressed="true"]) {
+  background: var(--card);
+  color: var(--desk);
+}
+.workspace.app .inlineEditor.access16 > main > section:first-child h3 {
+  margin: 6px 6px 12px;
+  font-size: 16px;
+}
+.workspace.app .inlineEditor.access16 > footer {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 15px;
+  background: var(--side);
+}
+.workspace.app
+  :is(
+    .commandPage .taskPanel,
+    .peopleContent article,
+    .peopleContent details,
+    .peopleContent .message15,
+    .music .rows14,
+    .music .now14
+  ) {
+  background: var(--bg);
+  border: none;
+  border-radius: 14px;
+  padding: 16px;
+}
+.workspace .commandPage .taskColumns {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  align-items: stretch;
+}
+.workspace .commandPage .taskPanel label {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 10px 0;
+}
+.workspace .commandPage .taskPanel select {
+  background: var(--card);
+}
+
+.workspace.app .peopleContent article details {
+  padding: 10px 0;
+  margin: 10px 0;
+}
+.workspace .peopleContent summary {
+  cursor: pointer;
+  color: var(--desk);
+}
+.workspace .peopleContent .grid17 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+}
+.workspace.app .channelStrip {
+  margin: 0 0 16px;
+  padding: 12px 20px;
+}
+.workspace.app .channelStrip label {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 0;
+  flex: 1;
+}
+.workspace.app .channelStrip label select {
+  max-width: 380px;
+  margin: 0 0 0 auto;
+}
+.workspace.app .music .taskColumns {
+  align-items: stretch;
+}
+.workspace.app .music .taskPanel .providers {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.workspace.app .music .taskPanel .providers button {
+  padding: 10px 12px;
+}
+.workspace.app .music .taskPanel .providers button.primary {
+  background: var(--desk);
+  color: var(--bg);
+}
+.workspace.app .music .taskPanel .rows14:empty {
+  display: none;
+}
+.workspace.app .music .rows14 .song14 {
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.workspace .journal12 .auditCategories,
+.workspace .backupOverview,
+.workspace .projectShelf {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+  margin: 16px 0;
+}
+.workspace.app .auditCategories button,
+.workspace.app .stats13 .tiles13 > div {
+  background: var(--card);
+  display: grid;
+  gap: 10px;
+  text-align: left;
+  border: none;
+  border-radius: 16px;
+  padding: 18px;
+  color: var(--muted);
+}
+.workspace.app .auditCategories button:hover {
+  box-shadow: inset 0 0 0 1px var(--desk);
+}
+.workspace.app :is(.auditCategories, .backupOverview, .tiles13) strong {
+  font-size: 24px;
+  color: var(--text);
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+.auditCategories i,
+.auditCategories b {
+  height: 5px;
+  border-radius: 5px;
+  background: var(--bg);
+  display: block;
+}
+.auditCategories b {
+  background: var(--desk);
+}
+.workspace.app .stats13 .tiles13 [data-trend="up"] small:last-child {
+  color: var(--desk);
+}
+.workspace.app .stats13 .tiles13 [data-trend="down"] small:last-child {
+  color: var(--muted);
+}
+.workspace.app .statCharts {
+  margin-top: 16px;
+  align-items: stretch;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 490px), 1fr));
+}
+.workspace .statCharts h4 {
+  margin: 0 0 14px;
+}
+.workspace .statCharts .heatPanel {
+  overflow: auto;
+}
+.workspace.app .diagnosticGrid {
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+}
+
+.workspace .checkActions .actions {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.workspace .checkActions .actions button {
+  justify-content: center;
+}
+.workspace .checkActions legend {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.workspace.app .installLayout {
+  grid-template-columns: minmax(255px, 1fr) minmax(0, 1.7fr);
+}
+.workspace .installGuide ol {
+  padding-left: 22px;
+  line-height: 1.55;
+}
+.workspace .installGuide li {
+  margin-top: 14px;
+  padding-left: 4px;
+}
+.workspace .installGuide li::marker {
+  font-weight: 700;
+  color: var(--desk);
+}
+.workspace.app .hostForm .vpsFields {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+}
+.workspace.app .serverInstall .hostForm label {
+  margin: 0 0 8px;
+}
+.workspace .hostForm .quickInstall {
+  width: 100%;
+  justify-content: center;
+}
+.workspace.app
+  :is(.setup20, .tokenSetup, .inviteCard, .themeTools, .backupTools) {
+  margin: 16px 0;
+}
+.workspace .setupProgress {
+  margin: 0 0 18px;
+}
+.workspace .setupProgress progress {
+  flex: 1;
+  height: 8px;
+  accent-color: var(--desk);
+}
+.workspace .intentRows > div {
+  justify-content: space-between;
+  background: var(--bg);
+  padding: 12px;
+  margin-bottom: 8px;
+}
+.intentRows small {
+  display: block;
+  color: var(--muted);
+}
+.intentRows b[data-ready="true"] {
+  color: var(--desk);
+}
+.workspace.app .projectShelf {
+  padding: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+}
+.workspace .projectShelf > .primary {
+  min-height: 110px;
+  border: 1px dashed var(--desk);
+  background: none;
+  color: var(--desk);
+  justify-content: center;
+  border-radius: 18px;
+}
+.workspace .projectShelf .project {
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+}
+.workspace .projectShelf .project span:not(:first-child) {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.workspace .projectShelf .project small {
+  display: block;
+  text-transform: none;
+  color: var(--muted);
+  letter-spacing: normal;
+  font-weight: 400;
+  margin-top: 5px;
+}
+.workspace.app .lookGrid {
+  align-items: stretch;
+  grid-template-columns: minmax(0, 1.6fr) minmax(285px, 1fr);
+  margin: 18px 0;
+}
+.workspace.app .lookGrid .themes {
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+}
+.workspace.app .lookGrid .example {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.workspace .localSettings {
+  margin-top: 16px;
+}
+.workspace .localSettings .windowPrefs {
+  grid-row: span 2;
+}
+.workspace .localSettings .check + .check {
+  border-top: 1px solid var(--line);
+}
+.workspace .localActions {
+  grid-column: 1/-1;
+  justify-content: space-between;
+}
+.workspace .storageLocation {
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+.workspace .archiveHeading {
+  margin-top: 24px;
+}
+.workspace .archiveHeading h3 {
+  margin: 0 auto 0 0;
+}
+.workspace.app .archiveHeading :is(input, select) {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+}
+.workspace.app .archiveFields label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.workspace.app .archiveFields input {
+  margin: 0;
+  width: 100%;
+}
+.workspace .backupOverview > div {
+  color: var(--muted);
+  display: grid;
+  gap: 8px;
+}
+@media (max-width: 850px) {
+  .workspace.app
+    :is(
+      .taskColumns,
+      .localSettings,
+      .lookGrid,
+      .installLayout,
+      .diagnosticGrid,
+      .archiveFields
+    ) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .workspace.app .inlineEditor.access16 > main {
+    grid-template-columns: 175px minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+
+.workspace.app .music .channelStrip {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: center;
+}
+.workspace.app .music .channelStrip label {
+  width: auto;
+  margin: 0;
+}
+.workspace.app
+  .mod11
+  > .taskColumns
+  > .taskPanel:last-child:nth-child(odd)
+  small {
+  order: 1;
+}
+.workspace.app
+  .inlineEditor.access16
+  > main
+  > section:first-child
+  button[aria-pressed="true"] {
+  box-shadow: inset 3px 0 var(--desk);
+}
+.workspace .projectShelf .projectRow:hover {
+  outline: 1px solid var(--desk);
+}
+.workspace .serverInstall .installLayout {
+  background: var(--side);
+  padding: 16px;
+  border-radius: 20px;
+}
+.workspace.app .vps .serverInstall.modulePage {
+  background: none;
+  padding: 0;
+}
+.workspace.app .serverInstall .hostForm .vpsFields {
+  grid-template-columns: minmax(0, 1fr) 100px;
+}
+.workspace
+  .serverInstall
+  .hostForm
+  .vpsFields
+  label:nth-child(3):has(+ label[hidden]) {
+  grid-column: 1/-1;
+}
+.workspace.app .diagnosticGrid.settings20 {
+  background: none;
+  border: none;
+  padding: 0;
+}
+.workspace.app .stats13 .tiles13 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.workspace.app .stats13 .tiles13 > div {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px;
+}
+.workspace.app .stats13 .tiles13 > div small:first-child {
+  grid-column: 1/-1;
+}
+.workspace.app .stats13 .tiles13 > div small {
+  margin: 0;
+}
+.workspace.app .stats13 .tiles13 > div strong {
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+.workspace .permissionRow + .permissionRow {
+  border-top: 1px solid var(--line);
+}
+.workspace .localSettings .check input[type="checkbox"] {
+  margin-left: 8px;
+}

@@ -1,0 +1,125 @@
+.entityPicker {
+  min-width: 0;
+  margin: 10px 0;
+  color: var(--text);
+  font-size: 14px;
+}
+.entityLabel,
+.entityBottom,
+.entityField {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.entityLabel {
+  color: var(--muted);
+  margin: 0 0 7px;
+}
+.entityField {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 4px;
+}
+.workspace .entityPicker button,
+.entityPicker .entityMenu button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  box-shadow: none;
+  padding: 7px 10px;
+  margin: 0;
+  width: auto;
+  font-size: 14px;
+  min-height: 0;
+  line-height: 1.45;
+  border-radius: 7px;
+  overflow-wrap: anywhere;
+}
+.workspace .entityPicker .entityTag,
+.entityPicker .entityMenu button:hover,
+.workspace .entityPicker button:hover,
+.workspace .entityPicker .entityMenu button[aria-pressed="true"] {
+  background: var(--tint);
+  color: var(--ink);
+}
+.workspace .entityPicker .entityOpen {
+  flex: 1;
+  color: var(--muted);
+  min-width: 100px;
+}
+.workspace .entityPicker .entityLabel button {
+  padding: 0 5px;
+  font-size: 12px;
+}
+.entityPicker .entityMenu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 9px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 14px 44px #0005;
+}
+.entityPicker .entityMenu:popover-open {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.workspace .entityPicker .entityMenu input {
+  width: 100%;
+  margin: 0;
+  flex: none;
+  padding: 10px;
+}
+.entityResults {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.workspace .entityPicker .entityMenu .entityOption {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  color: var(--text);
+  justify-content: flex-start;
+  padding: 9px;
+}
+.entityOption img,
+.entityOption i {
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  flex: none;
+}
+.entityOption i {
+  width: 12px;
+  height: 12px;
+}
+.entityOption svg {
+  margin-left: auto;
+  flex: none;
+}
+.workspace .entityMenu small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: normal;
+  text-transform: none;
+  margin: 0;
+  font-weight: 400;
+}
+.entityBottom {
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+  justify-content: flex-end;
+}

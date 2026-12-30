@@ -1,0 +1,470 @@
+.workspace .serverPages small,
+.workspace .vps small,
+.workspace .studio15 small,
+.workspace .access16 small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9em;
+  text-transform: none;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: normal;
+  margin: 5px 0 12px;
+}
+.workspace .mod .network20 {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.workspace .pageHeading > span {
+  padding-left: 6px;
+}
+.workspace .pageHeading h1 {
+  max-width: 90%;
+}
+
+.workspace .serverPages .mod input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+@container (max-width:740px) {
+}
+fieldset.settings20 {
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.settings20 label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+.settings20 .dashHeading {
+  margin-bottom: 14px;
+}
+.settings20 select {
+  width: auto;
+  margin-left: auto;
+}
+.settings20 output {
+  display: block;
+  color: var(--ink);
+  padding: 12px;
+}
+
+.settings20 fieldset {
+  border: 0;
+  min-width: 0;
+  padding: 0 0 16px;
+}
+.workspace .botWorkspace[data-view="health"] .serverPages {
+  display: none;
+}
+.workspace .pageHeading {
+  position: relative;
+}
+.workspace > main > article {
+  container-type: inline-size;
+}
+.pageHeading h1 {
+  letter-spacing: -0.7px;
+}
+.pagePath {
+  max-width: 70%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.55;
+}
+.workspace .serverPages .mod,
+.workspace .vps > .mod,
+.workspace .backups > details,
+.workspace #module-settings > details,
+.workspace #module-invite > details {
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  padding: var(--pad);
+  margin: 14px 0;
+}
+.workspace
+  :is(.vps, .serverPages, .backups, #module-settings)
+  details
+  > summary {
+  cursor: pointer;
+  line-height: 1.55;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.workspace
+  :is(.vps, .serverPages, .backups, #module-settings)
+  details
+  > summary::marker {
+  color: var(--ink);
+}
+.workspace
+  :is(.serverPages, .vps, .backups, #module-settings)
+  details[open]:not(.jrrow)
+  > summary {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+.workspace
+  :is(.access16, .studio15)
+  button[aria-pressed="true"]:not(.modtabs > button, .composeNav > button) {
+  color: var(--ink);
+  background: var(--tint);
+  box-shadow: inset 0 -2px var(--accent);
+}
+.workspace
+  :is(
+    .mod11 .modbox,
+    .stats13 .tiles13 > div,
+    .people17 article,
+    .studio15 .block15,
+    .access16 details,
+    .music .rows14,
+    .vpsReport
+  ) {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: var(--pad);
+  min-width: 0;
+}
+.workspace .stats13 .tiles13 > div {
+  background: linear-gradient(130deg, var(--surface), var(--tint));
+}
+.workspace .stats13 .tiles13 b {
+  font-size: clamp(20px, 1.8vw, 30px);
+}
+.workspace :is(.journal12 .jrhead, .stats13 .bar13) {
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  padding: 12px;
+}
+.workspace .journal12 .jrrow summary {
+  font-weight: 400;
+  padding: 14px 12px;
+}
+.workspace .journal12 .jrrow:is(:hover, [open]) summary {
+  background: var(--tint);
+}
+.workspace .journal12 .jrrow[open] {
+  border-left: 3px solid var(--accent);
+  padding: 0 12px 12px;
+}
+.workspace .music .now14 {
+  border-radius: 16px;
+  background: linear-gradient(115deg, var(--tint), var(--bg));
+  border: 1px solid var(--stroke);
+  padding: 22px;
+}
+.workspace .music .art14 {
+  border-radius: 10px;
+  box-shadow: 0 5px 16px #0003;
+}
+.workspace .music .song14 {
+  padding: 12px 4px;
+  gap: 12px;
+}
+.workspace :is(.providers, .bar13, .xpLine, .tools15) {
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.workspace .ranking .xpCard {
+  box-shadow: 0 8px 20px #0002;
+}
+.workspace :is(.ranking, .mod) > .check {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+.workspace #module-community textarea,
+.workspace .studio15 textarea {
+  line-height: 1.55;
+}
+.workspace :is(.access16, .studio15) > header {
+  background: linear-gradient(105deg, var(--side), var(--tint));
+  border-bottom: 1px solid var(--stroke);
+  padding: 18px 22px;
+}
+.workspace :is(.access16, .studio15) > footer {
+  background: var(--side);
+  padding: 14px 22px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.workspace :is(.access16, .studio15) > main {
+  min-height: 0;
+}
+.workspace .access16 main > section {
+  border-radius: 0;
+  border: none;
+  padding: var(--pad);
+}
+.workspace .access16 main > section:first-child {
+  background: var(--rail);
+  border-right: 1px solid var(--line);
+}
+.workspace .access16 main > section:first-child button {
+  border: 0;
+  line-height: 1.4;
+  padding: 12px;
+  background: transparent;
+}
+.workspace
+  .access16
+  main
+  > section:first-child
+  button:is(:hover, [aria-pressed="true"]) {
+  background: var(--tint);
+}
+
+.workspace .vps .hostForm {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: var(--pad);
+}
+.workspace .vpsFields {
+  gap: 16px;
+}
+.workspace .backups {
+  padding-top: 2px;
+}
+.workspace .backups summary small {
+  letter-spacing: 0.1px;
+  font-size: 13px;
+  text-transform: none;
+  font-weight: 400;
+}
+.workspace .backups details[open] {
+  border-color: var(--stroke);
+}
+.workspace .backups > details[open] details {
+  background: var(--surface);
+}
+.workspace .backups > details summary {
+  font-size: 16px;
+}
+.workspace .backups label {
+  color: var(--text);
+}
+.workspace .backups button {
+  padding: 10px 13px;
+}
+@container (max-width:740px) {
+  .workspace .journal12 .jrhead {
+    display: none;
+  }
+  .workspace .journal12 .jrrow summary {
+    grid-template-columns: 1fr 1fr;
+  }
+  .workspace .pageHeading {
+    background: linear-gradient(120deg, var(--card), var(--tint));
+  }
+  .workspace .pageHeading h1 {
+    font-size: 24px;
+  }
+  .workspace .vpsFields {
+    grid-template-columns: 1fr;
+  }
+}
+/* Pages share a heading and navigation, even when a module has no data. */
+.workspace .pageHeading {
+  padding: 0 0 16px;
+  margin: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.workspace .pageHeading h1 {
+  display: inline-block;
+  margin: 7px 12px 0 0;
+  font-size: clamp(24px, 2.1vw, 32px);
+  line-height: 1.2;
+  vertical-align: middle;
+}
+
+.workspace .pageHeading .moduleState {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  font-size: 12px;
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  vertical-align: middle;
+}
+.moduleState:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--muted);
+  border-radius: 50%;
+}
+.moduleState[data-enabled="true"]:before {
+  background: #35be87;
+}
+.workspace .modulePage p:not([role]) {
+  line-height: 1.6;
+  max-width: 84ch;
+  color: var(--muted);
+}
+.workspace .modulePage p[role="alert"] {
+  color: var(--danger, #ed7078);
+}
+.workspace .modulePage h3 {
+  margin: 12px 0 16px;
+  font-size: 18px;
+}
+.workspace .serverPages .modulePage {
+  margin: 0 0 16px;
+}
+.workspace .music fieldset > div:not([hidden]) {
+  display: grid;
+  min-width: 0;
+  gap: 14px;
+}
+.workspace .music fieldset > div > button {
+  justify-self: start;
+}
+.workspace .modulePage .saveDock {
+  position: sticky;
+  bottom: 8px;
+  z-index: 2;
+  border: 1px solid var(--line);
+  padding: 12px 16px;
+  background: var(--side);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px #0002;
+}
+.workspace .inlineEditor {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: max(480px, calc(100dvh - 166px));
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  overflow: hidden;
+}
+.workspace .inlineEditor.studio15 {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.workspace .inlineEditor > footer {
+  border-top: 1px solid var(--line);
+}
+.workspace .inlineEditor > main {
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+.workspace .inlineEditor.access16 > main {
+  grid-template-columns: clamp(178px, 26%, 270px) minmax(0, 1fr);
+}
+.workspace .inlineEditor > main > section {
+  min-width: 0;
+  overscroll-behavior: contain;
+}
+.workspace .inlineEditor > main > section:first-child {
+  padding: 14px;
+}
+.workspace .inlineEditor.access16 > main > section:first-child button {
+  margin: 3px 0;
+  overflow-wrap: anywhere;
+  border-radius: 8px;
+  text-align: left;
+}
+.workspace
+  .inlineEditor.access16
+  > main
+  > section:first-child
+  button[aria-pressed="true"] {
+  box-shadow: inset 3px 0 var(--accent);
+}
+.workspace .inlineEditor.studio15 > main {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+}
+@container (max-width:740px) {
+  .workspace .inlineEditor.studio15 > main {
+    grid-template-columns: minmax(0, 1fr);
+    overflow: auto;
+  }
+  .workspace .inlineEditor.studio15 > main > section {
+    overflow: visible;
+  }
+  .workspace .inlineEditor.access16 > main {
+    grid-template-columns: 150px minmax(0, 1fr);
+  }
+  .workspace .inlineEditor.access16 > main > section:first-child {
+    padding: 7px;
+  }
+  .workspace .inlineEditor.access16 > main > section:first-child button {
+    overflow-wrap: anywhere;
+    padding: 10px;
+  }
+}
+.workspace .inlineEditor footer > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.workspace .inlineEditor footer > output {
+  margin: 0;
+  min-width: 0;
+}
+.workspace .inlineEditor.access16 > footer {
+  grid-row: 2;
+}
+.workspace .botWorkspace[data-view="settings"] .serverPages {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+.workspace .inviteCard {
+  margin: 12px 0;
+}
+.workspace .modulePage .chapterBody .modtabs button {
+  flex: 0 0 auto;
+}
+.workspace .modulePage .chapterBody .modtabs button:focus-visible {
+  outline-offset: 0;
+}
+.workspace .modulePage .chapterBody .modtabs button:hover {
+  background: var(--tint);
+}
+
+.workspace .backupTools {
+  margin: 18px 0;
+  padding: var(--pad);
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.workspace .backups > h2:first-child {
+  padding: 0;
+  border: none;
+  background: none;
+}
+.workspace .music .playBody small {
+  margin: 0;
+  line-height: 1.55;
+}
+.workspace .music .playBody .actions {
+  margin: 0;
+  gap: 8px;
+}
+.workspace .music .playBody label {
+  margin: 0;
+}

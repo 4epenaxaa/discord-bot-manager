@@ -1,0 +1,52 @@
+{
+  "devDependencies": {
+    "@types/luxon": "^3.7.6",
+    "@types/node": "^22.20.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/ssh2": "^1.15.6",
+    "electron": "^42.0.0",
+    "esbuild": "^0.25.12",
+    "lucide-react": "^0.577.0",
+    "prettier": "^3.8.1",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "typescript": "^5.9.3"
+  },
+  "name": "discord-bot-manager",
+  "productName": "Discord Bot Manager",
+  "version": "1.0.0",
+  "main": "dist/desktop/main.js",
+  "scripts": {
+    "bench:performance": "npm run build && node --expose-gc tests/performance27.cjs",
+    "build": "tsc && node scripts/build.cjs",
+    "start": "npm run build && electron .",
+    "test": "node --check tests/overview-smoke.cjs && npm run build && node --test tests/update.test.cjs tests/github.test.cjs dist/tests/workspace.test.js dist/tests/backup.test.js dist/tests/people.test.js dist/tests/access.test.js dist/tests/studio.test.js dist/tests/player.test.js dist/tests/stats.test.js dist/tests/journal.test.js dist/tests/music.test.js dist/tests/feeds.test.js dist/tests/publications.test.js dist/tests/store.test.js dist/tests/bots.test.js dist/tests/moderation.test.js dist/tests/modules.test.js dist/tests/ranking.test.js dist/tests/server.test.js dist/tests/vps.test.js dist/tests/ssh.test.js tests/deployment.test.cjs",
+    "test:recovery": "npm run build && electron tests/resilience32.cjs",
+    "test:desktop": "node --check tests/functional26.cjs && npm run build && node tests/run-smoke.cjs tests/functional26.cjs",
+    "smoke:publications": "npm run build && electron tests/publications-smoke.cjs",
+    "smoke": "node --check tests/overview-smoke.cjs && node tests/run-smoke.cjs",
+    "server": "tsc && node scripts/server.cjs",
+    "installer": "npm run portable && node scripts/installer.cjs",
+    "portable": "npm run build && node scripts/portable.cjs"
+  },
+  "private": true,
+  "dependencies": {
+    "@discordjs/voice": "0.19.2",
+    "@napi-rs/canvas": "^0.1.80",
+    "discord.js": "^14.28.1",
+    "fast-xml-parser": "^5.12.1",
+    "ipaddr.js": "^2.2.0",
+    "luxon": "^3.7.2",
+    "opusscript": "^0.0.8",
+    "ssh2": "^1.17.0",
+    "teleproto": "^1.237.0"
+  },
+  "optionalDependencies": {
+    "@deno/linux-arm64-glibc": "^2.9.9",
+    "@deno/linux-x64-glibc": "^2.9.9",
+    "@deno/win32-x64": "^2.9.9",
+    "contence-ffmpeg-linux-x64": "^8.1.3",
+    "contence-ffmpeg-win32-x64": "^8.1.3"
+  }
+}

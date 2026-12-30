@@ -1,0 +1,17 @@
+.workspace:has(.serverRail) {
+  --rail24: clamp(212px, 18.06vw, 260px);
+  --pad24: clamp(24px, 3.06vw, 52px);
+  --base24: #17181f;
+  --side24: #111217;
+  --card24: #202129;
+  --line24: #343541;
+  --ink24: #f5f6fb;
+  --muted24: #adb1c4;
+  --brand24: #b6aeff;
+  --active24: #302c50;
+}
+@media (max-width: 1060px) {
+  .workspace:has(.serverRail) {
+    --rail24: 74px;
+  }
+}

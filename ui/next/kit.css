@@ -1,0 +1,76 @@
+.app .tile24 {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  color: #b8afff;
+  background: #363151;
+}
+.app .tile24[data-tone="green"] {
+  color: #64e5bd;
+  background: #243b39;
+}
+.app .tile24[data-tone="orange"] {
+  color: #ffb385;
+  background: #453431;
+}
+.app .tile24[data-tone="pink"] {
+  color: #ff92af;
+  background: #412c3c;
+}
+.app .panel24,
+.app .metrics24 {
+  background: var(--card24);
+  color: var(--ink24);
+  border-radius: 18px;
+  padding: 24px;
+  min-width: 0;
+}
+.app .heading24,
+.app .metric24 {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.app .heading24 {
+  justify-content: space-between;
+  font-size: 21px;
+  min-height: 36px;
+}
+.app .metric24 {
+  color: var(--muted24);
+  font-size: 15px;
+  padding-inline: clamp(12px, 2vw, 32px);
+}
+.app .metric24 + .metric24 {
+  border-left: 1px solid var(--line24);
+}
+.app .metric24 strong {
+  display: block;
+  color: var(--ink24);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.app .metrics24 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  padding: 20px 0;
+  min-height: 124px;
+}
+@media (max-width: 1250px) {
+  .app .metric24 {
+    gap: 10px;
+    font-size: 14px;
+    padding-inline: 14px;
+  }
+  .app .metric24 strong {
+    font-size: 26px;
+  }
+  .app .tile24 {
+    width: 42px;
+  }
+}

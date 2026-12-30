@@ -1,0 +1,25 @@
+[Unit]
+Description=Discord Bot Manager (%i)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=dbm-%i
+StateDirectory=dbm-%i
+StateDirectoryMode=0700
+WorkingDirectory=/opt/dbm
+LoadCredential=discord-token:/etc/dbm/%i.token
+ExecStart=/usr/bin/node /opt/dbm/manager.cjs run /var/lib/dbm-%i/project.sqlite
+Restart=on-failure
+RestartSec=45
+TimeoutStopSec=30
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+UMask=0077
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target

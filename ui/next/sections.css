@@ -1,0 +1,1097 @@
+.app.workspace.minimal.nextUI {
+  --base24: #17181f;
+  --side24: #111217;
+  --card24: #202129;
+  --line24: #343541;
+  --ink24: #f5f6fb;
+  --muted24: #adb1c4;
+  --brand24: #b6aeff;
+  --pad24: clamp(24px, 3vw, 52px);
+  --bg: var(--base24);
+  --card: var(--card24);
+  --text: var(--ink24);
+  --muted: var(--muted24);
+  --side: #191a22;
+  --line: var(--line24);
+  --field: #17181f;
+  --ink: var(--brand24);
+  --surface: #262732;
+  --rail: #111217;
+  color-scheme: dark;
+  &:before {
+    display: none;
+  }
+  &:has(.serverRail):has(.pageHeading) {
+    & > .workspaceTop {
+      height: 104px;
+      position: relative;
+      z-index: 6;
+    }
+    & > .workspaceTop button.findButton {
+      display: flex;
+      position: absolute;
+      right: max(var(--pad24), calc((100% - 1510px) / 2));
+      top: 29px;
+      width: min(30%, 336px);
+      background: #24252f;
+    }
+    & > main {
+      padding-top: 0;
+      background: var(--base24);
+      color: var(--ink24);
+    }
+  }
+  &:has(.pageHeading) > main {
+    scroll-padding-top: 18px;
+  }
+  & .context24 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    border-radius: 16px;
+    padding: 20px 24px;
+    min-height: 122px;
+    color: #f5f6fb;
+    margin-bottom: 14px;
+    &:before {
+      transform: translateY(-28px);
+      height: 212px;
+      opacity: 0.72;
+    }
+    & strong {
+      font-size: 22px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    & span {
+      font-size: 15px;
+      max-width: 70%;
+      text-shadow: 0 1px 5px #111;
+    }
+  }
+  & > main > article .pageHeading {
+    display: flex;
+    align-items: center;
+    min-height: 104px;
+    margin: 0;
+    padding: 0 34% 0 0;
+    gap: 14px;
+    max-width: none;
+    border: 0;
+    & .pagePath,
+    & .pageSummary {
+      display: none;
+    }
+    & .pageName {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      order: -1;
+    }
+    & h1 {
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: -0.4px;
+      margin: 0;
+    }
+    & .moduleState {
+      margin: 0;
+    }
+  }
+  & button.primary {
+    background: #7061e6;
+    color: white;
+    border: 0;
+    border-radius: 10px;
+    padding: 10px 24px;
+    font-weight: 500;
+  }
+  & button.primary:hover:not(:disabled) {
+    background: #8174f1;
+  }
+  &
+    :is(input, textarea, select):not(
+      [type="checkbox"],
+      [type="range"],
+      [type="color"],
+      [type="radio"]
+    ) {
+    background: var(--field);
+    color: var(--text);
+    border: 1px solid #383946;
+    border-radius: 9px;
+    min-width: 0;
+  }
+  & :focus-visible {
+    outline: 2px solid var(--brand24);
+    outline-offset: 2px;
+  }
+  & :is(dialog, .projectList) {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+  & dialog::backdrop {
+    background: #090a11a6;
+  }
+  & .botWorkspace .botPanel {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  & .botWorkspace .modulePage.chapter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: none;
+  }
+  & .botWorkspace .modulePage.chapter:has(> .quick24) {
+    grid-template-columns: minmax(0, 1.65fr) minmax(274px, 1fr);
+  }
+  & .botWorkspace .modulePage.chapter > .chapterBody {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    grid-column: 1;
+    background: var(--card24);
+    border-radius: 17px;
+    padding: 22px 24px;
+    margin: 0;
+    border: none;
+  }
+  & .botWorkspace .modulePage.chapter > .chapterBody > h2:first-child,
+  & .botWorkspace .chapterBody > div > h2:first-child {
+    margin-top: 0;
+  }
+  & .botWorkspace .chapterBody :is(h2, h3),
+  & .quick24 h3 {
+    font-size: 20px;
+    line-height: 1.35;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  & .botWorkspace .chapterBody :is(.settingRow, .rowDetails > summary) {
+    min-height: 52px;
+    font-size: 16px;
+    gap: 10px;
+  }
+  & .botWorkspace .chapterBody :is(.settingRow, .rowDetails > summary) svg {
+    color: var(--brand24);
+  }
+  & .botWorkspace .chapterBody .settingRow input[type="number"] {
+    background: var(--base24);
+    text-align: right;
+  }
+  & .botWorkspace .chapterBody footer,
+  & .botWorkspace .inlineEditor footer {
+    position: static;
+    margin: 18px 0 0;
+    padding: 16px 0 0;
+    border-top: 1px solid var(--line);
+    background: transparent;
+    box-shadow: none;
+  }
+  & .quick24 {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    align-self: start;
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+    background: none;
+    border: none;
+    padding: 0;
+    width: auto;
+  }
+  & .quick24 > div {
+    border-radius: 17px;
+    background: var(--card);
+    padding: 22px 24px;
+  }
+  & .quick24 h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    margin: 0 0 12px;
+  }
+  & .quick24 p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  & .quick24 svg {
+    color: var(--brand24);
+  }
+  & .quick24 button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 15px;
+    min-height: 54px;
+    padding: 6px 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+    background: none;
+    width: 100%;
+    border-radius: 0;
+    text-align: left;
+    font-weight: 400;
+  }
+  & .quick24 button:hover {
+    color: var(--brand24);
+  }
+  &
+    > main
+    > article
+    :is(
+      .botWorkspace .chapter > .modtabs,
+      .preferencesNav,
+      .people17 .peopleIndex,
+      .commandEditor main > .modtabs,
+      .studio15 .composeNav,
+      .commandPage > .modtabs,
+      .diagnosticTabs
+    ) {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    max-width: none;
+    width: 100%;
+    gap: 0 clamp(12px, 2vw, 34px);
+    grid-column: 1/-1;
+    grid-row: 1;
+    position: static;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: none;
+    border-radius: 0;
+    height: auto;
+    max-height: none;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    & > button {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      justify-content: flex-start;
+      flex: none;
+      width: auto;
+      height: auto;
+      min-height: 58px;
+      padding: 0 2px;
+      color: var(--muted);
+      background: none;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      font-size: 15px;
+      font-weight: 500;
+      border-radius: 0;
+    }
+    & > button:is(:hover, [aria-pressed="true"], [aria-current="page"]) {
+      color: var(--brand24);
+      border-color: var(--brand24);
+    }
+    & > button:before {
+      display: none;
+    }
+  }
+  & > main > article .preferencesNav {
+    margin-bottom: 24px;
+  }
+  & #sessionLog {
+    margin: 24px 0;
+  }
+}
+@media (max-width: 1250px) {
+  .app.workspace.minimal.nextUI
+    .botWorkspace
+    .modulePage.chapter:has(> .quick24) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app.workspace.minimal.nextUI .botWorkspace .quick24 {
+    grid-column: 1;
+    grid-row: 3;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .app.workspace.minimal.nextUI > main > article .pageHeading {
+    flex-wrap: wrap;
+    gap: 8px;
+    & h1 {
+      font-size: 25px;
+    }
+  }
+}
+.app.workspace.minimal.nextUI > main > article {
+  & .pageHeading .pageName {
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    flex: none;
+    white-space: nowrap;
+    justify-content: flex-start;
+  }
+  & .pageHeading h1 {
+    width: auto;
+    max-width: none;
+    overflow-wrap: normal;
+    line-height: 1.2;
+  }
+  & .pageHeading .moduleState {
+    display: none;
+  }
+  & .botWorkspace .people17.inlineEditor > main,
+  & .botWorkspace .commandEditor.inlineEditor > main,
+  & .botWorkspace .studio15.inlineEditor > main,
+  & .botWorkspace .diagnosticGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(274px, 1fr);
+    align-items: start;
+    gap: 24px;
+    padding: 0;
+    position: static;
+    overflow: visible;
+    margin: 0;
+    width: 100%;
+    height: auto;
+    max-width: none;
+  }
+  & .botWorkspace .people17.inlineEditor .peopleIndex {
+    order: 0;
+    display: flex;
+    position: static;
+    overflow: visible;
+    max-height: none;
+    grid-row: 1;
+    padding: 0;
+  }
+  & .peopleIndex p {
+    width: 100%;
+    font-size: 14px;
+  }
+  & .botWorkspace .inlineEditor.access16 > main > section:not(.peopleIndex),
+  & .botWorkspace .studio15.inlineEditor > main > section,
+  & .diagnosticGrid > div,
+  & .localSettings > section,
+  & .projectShelf,
+  & .backups,
+  & .botWorkspace #module-settings:not(:empty) > :not([hidden]),
+  & .botWorkspace .vps .installLayout > *,
+  & .themeTools {
+    min-width: 0;
+    position: static;
+    width: 100%;
+    max-width: none;
+    max-height: none;
+    height: auto;
+    background: var(--card24);
+    color: var(--text);
+    border: 0;
+    border-radius: 17px;
+    padding: 22px 24px;
+    margin: 0;
+    overflow: visible;
+  }
+  & .botWorkspace .inlineEditor.access16 > main > section:not(.peopleIndex) {
+    grid-row: 2;
+    grid-column: 1;
+  }
+  & .inlineEditor.access16 > main > section h2 {
+    font-size: 21px;
+    margin: 0 0 12px;
+  }
+  & .inlineEditor.access16 > main > section h3 {
+    margin-top: 0;
+    font-size: 19px;
+  }
+  & .peopleContent .grid17 {
+    grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+    gap: 14px;
+  }
+  & .inlineEditor .peopleContent article {
+    margin: 12px 0;
+  }
+  & .inlineEditor .peopleContent label {
+    font-size: 15px;
+  }
+  & .inlineEditor .peopleContent .purposeText {
+    margin: 0 0 12px;
+  }
+
+  & .commandEditor main > section:not(.commandPage) button:not(.detail24 *) {
+    font-size: 15px;
+    padding: 12px;
+    text-align: left;
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+  }
+  &
+    .commandEditor
+    main
+    > section:not(.commandPage)
+    .category24
+    button:first-child {
+    color: var(--brand24);
+  }
+  &
+    .commandEditor
+    main
+    > section:not(.commandPage)
+    div
+    button:not(:first-child) {
+    padding-left: 28px;
+  }
+  & .botWorkspace .studio15.inlineEditor > header {
+    order: -1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    margin: 0 0 12px;
+  }
+  & .botWorkspace .studio15 .composeNav {
+    flex: 1;
+    order: -1;
+  }
+  & .botWorkspace .studio15 .preview15 .message15 {
+    background: #303139;
+    border-radius: 12px;
+    padding: 15px;
+  }
+  & .botWorkspace .studio15 .preview15.light15 .message15 {
+    background: #fff;
+    color: #16161a;
+  }
+  & .botWorkspace .studio15 .composeText {
+    background: var(--field);
+    padding: 14px;
+    border-radius: 12px;
+  }
+  & .botWorkspace .studio15 .composeText #main15 {
+    border: none;
+    background: none;
+    padding: 14px 0;
+    min-height: 120px;
+  }
+  & .botWorkspace .studio15 .format15 {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+  }
+  & .botWorkspace .studio15 .composeTarget {
+    display: grid;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  & .botWorkspace .studio15 .composeTarget label {
+    min-width: 0;
+  }
+  & .botWorkspace .studio15 .composeTarget label select {
+    width: 100%;
+    max-width: 100%;
+  }
+  & .botWorkspace .studio15 .tools15 {
+    flex-wrap: wrap;
+  }
+
+  & .diagnosticGrid .checkActions .actions {
+    display: grid;
+    gap: 8px;
+    grid-template-columns: 1fr;
+  }
+  & .checkActions[data-check="5"] fieldset {
+    display: none;
+  }
+  & .botWorkspace .chapter.stats13 .tiles13 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(109px, 1fr));
+    gap: 10px;
+    padding: 8px 0;
+  }
+  & .tiles13 > div {
+    background: var(--base24);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  & .tiles13 strong {
+    font-size: 22px;
+  }
+  & .botWorkspace .journal12 .auditCategories button {
+    min-height: 42px;
+  }
+  & .botWorkspace .journal12 .auditCategories i b {
+    background: #8879ef;
+  }
+  & .localSettings {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(274px, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  & .localSettings .windowPrefs {
+    grid-row: span 2;
+  }
+  & .localSettings .localActions {
+    grid-column: 1/-1;
+  }
+  & .localSettings .check {
+    min-height: 56px;
+  }
+  & .preferencesNav ~ h1 {
+    font-size: 22px;
+    margin-top: 12px;
+  }
+  & .backups .backupOverview > div {
+    padding: 14px 16px;
+    min-width: 0;
+    align-content: space-between;
+    & strong {
+      margin: 0;
+      padding: 0;
+      font-size: 21px;
+      overflow-wrap: anywhere;
+    }
+    background: var(--base24);
+    border-radius: 12px;
+  }
+  & .remote .vpsReport .serviceHeading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+    & strong,
+    & p,
+    & button {
+      margin: 0;
+    }
+    & strong {
+      display: block;
+      padding: 0;
+    }
+    & p {
+      margin-top: 4px;
+    }
+  }
+  & .botWorkspace #module-settings:not(:empty) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    & > .botProfile29 {
+      display: grid;
+      gap: 16px;
+      & > * {
+        margin: 0;
+        min-width: 0;
+      }
+      & > p {
+        color: var(--muted);
+        line-height: 1.55;
+      }
+      & > .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      & .profilePreview {
+        padding: 0;
+        background: none;
+        border: 0;
+      }
+    }
+    & .guide29 .intentRows > div {
+      margin: 0;
+      padding: 14px 0;
+      min-height: 0;
+    }
+    & .intentRows span {
+      display: grid;
+      gap: 4px;
+    }
+    & .intentRows small {
+      margin: 0;
+      padding: 0;
+      letter-spacing: normal;
+      text-transform: none;
+      font-size: 13px;
+    }
+    & .intentRows b {
+      font-size: 14px;
+    }
+  }
+  & .botWorkspace .vps .installLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    align-items: start;
+    gap: 20px;
+  }
+  & .botWorkspace .vps .installLayout .vpsFields {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  }
+  & .botWorkspace .music .chapterBody:has(.playBody:not([hidden])) {
+    background: none;
+    padding: 0;
+  }
+  & .botWorkspace .music .playBody .taskColumns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(274px, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  & .botWorkspace .music .playBody .taskPanel {
+    display: block;
+    min-width: 0;
+    width: 100%;
+    background: var(--card24);
+    padding: 22px;
+    border-radius: 17px;
+    margin: 0;
+  }
+  & .botWorkspace .music .playBody .taskPanel:last-child {
+    grid-row: 1;
+    grid-column: 1;
+  }
+  & .botWorkspace .music .playBody .taskPanel h3 {
+    margin: 0 0 16px;
+  }
+
+  & .botWorkspace .music .songSearch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  & .botWorkspace .music .songSearch input {
+    width: 100%;
+    padding-left: 12px;
+  }
+  & .botWorkspace .music .songSearch > svg {
+    display: none;
+  }
+  & .botWorkspace .music .channelStrip label {
+    margin: 0 0 16px;
+    padding: 0;
+    border: none;
+  }
+  & .botWorkspace .music .channelStrip select {
+    width: min(310px, 55%);
+  }
+  & .botWorkspace .music .queueTrack {
+    min-width: 0;
+    gap: 6px;
+  }
+}
+@media (max-width: 1250px) {
+  .app.workspace.minimal.nextUI
+    > main
+    > article
+    .botWorkspace
+    :is(
+      .people17.inlineEditor > main,
+      .commandEditor.inlineEditor > main,
+      .studio15.inlineEditor > main,
+      .diagnosticGrid,
+      .vps .installLayout,
+      .music .playBody .taskColumns
+    ) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app.workspace.minimal.nextUI
+    > main
+    > article
+    .botWorkspace
+    .music
+    .playBody
+    .taskPanel:last-child {
+    grid-row: auto;
+  }
+  .app.workspace.minimal.nextUI > main > article .localSettings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.app.workspace.minimal.nextUI {
+  &:has(.serverRail):has(.pageHeading) > .workspaceTop {
+    height: 104px;
+    background: var(--base24);
+  }
+  &:has(.serverRail):has(.pageHeading) > .workspaceTop button.findButton {
+    top: 29px;
+  }
+  &:has(.serverRail) > main > article .pageHeading {
+    position: fixed;
+    top: 0;
+    left: calc(
+      var(--rail24) + max(var(--pad24), (100vw - var(--rail24) - 1510px)/2)
+    );
+    width: calc((100vw - var(--rail24)) * 0.61);
+    min-height: 104px;
+    height: 104px;
+    max-width: 980px;
+    padding: 0;
+    z-index: 7;
+    gap: 12px;
+  }
+  & .workspaceTop .rail button.projectSwitch {
+    color: #f5f6fb;
+  }
+  & .workspaceTop .rail button.projectSwitch span:nth-child(2):after {
+    color: #adb1c4;
+  }
+  & .firstRun {
+    background: var(--card24);
+    max-width: 700px;
+    border-radius: 20px;
+    padding: 40px;
+    margin: 6vh auto;
+  }
+  & .launchpad .guildSelect select {
+    border: 0;
+    background: transparent;
+    color: #fff;
+  }
+  & .botWorkspace .studio15.inlineEditor {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    margin-inline: 0;
+  }
+  & > main > article .botWorkspace .studio15 .composeTarget {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(204px, 100%), 1fr));
+    gap: 12px;
+  }
+  & > main > article .botWorkspace .studio15 .composeTarget label {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    font-size: 14px;
+    padding: 0 0 14px;
+    min-height: 0;
+  }
+  & > main > article .botWorkspace .studio15 .composeTarget label select {
+    width: 100%;
+    margin: 0;
+  }
+  & > main > article .botWorkspace .music .playerRow {
+    display: grid;
+    grid-template-columns: clamp(110px, 11vw, 168px) minmax(0, 1fr);
+    gap: 20px;
+  }
+  & .music .playerRow .now14 {
+    display: contents;
+  }
+  & .music .playerRow .art14 {
+    grid-area: 1/1;
+    max-width: 168px;
+    background: linear-gradient(145deg, #6152a2, #b0748a);
+    color: white;
+    border-radius: 16px;
+  }
+  & .music .playerRow .trackName {
+    grid-area: 1/2;
+  }
+  & .music .playerRow .trackName strong {
+    font-size: 23px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+  }
+  & .music .playerRow .timeline {
+    grid-area: 2/1/3/-1;
+  }
+  & .music .playerRow .transport {
+    grid-area: 3/1;
+    justify-content: center;
+    gap: 6px;
+  }
+  & .music .playerRow .volumeSlider {
+    grid-area: 3/2;
+    min-width: 0;
+  }
+  & .music .playerRow .volumeSlider input {
+    max-width: 55%;
+  }
+  & .music .queueTrack > div {
+    flex: 1;
+    min-width: 0;
+  }
+  & .music .playBody .taskPanel .upNext .song14 h3 {
+    margin: 0;
+  }
+  & .music .playBody .taskPanel .upNext .song14 {
+    gap: 6px;
+  }
+  & .botWorkspace .chapterBody .saveDock {
+    position: static;
+    background: none;
+    box-shadow: none;
+    padding: 16px 0 0;
+    border-top: 1px solid var(--line);
+    margin-top: 16px;
+  }
+
+  & .botWorkspace .people17 .peopleIndex > button {
+    font-size: 14px;
+    min-height: 46px;
+  }
+  & .commandEditor .category24 {
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+    margin: 0;
+    background: transparent;
+  }
+  & .category24 summary {
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    min-height: 36px;
+  }
+  & .category24 summary span {
+    color: var(--brand24);
+  }
+  & .commandEditor .category24 button {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    background: none;
+    padding: 12px 16px;
+  }
+  & .commandEditor .category24 button:hover {
+    background: var(--field);
+  }
+  &[data-theme="midnight"] {
+    --base24: #101328;
+    --card24: #1a203b;
+    --field: #121630;
+    --line24: #353d5a;
+  }
+  &[data-theme="amoled"] {
+    --base24: #000;
+    --field: #080808;
+    --card24: #111;
+    --side24: #060606;
+    --line24: #2a2a2a;
+  }
+}
+@media (max-width: 1120px) {
+  .app.workspace.minimal.nextUI:has(.serverRail) > main > article .pageHeading {
+    gap: 8px;
+    & h1 {
+      font-size: 22px;
+    }
+  }
+  .app.workspace.minimal.nextUI .workspaceTop button.findButton span:after {
+    display: none;
+  }
+}
+.app.workspace.minimal.nextUI[data-palette="light"] {
+  color-scheme: light;
+  --base24: #f0f1f7;
+  --card24: white;
+  --muted24: #55596c;
+  --line24: #d8dbe5;
+  --ink24: #191a26;
+  --brand24: #5142b9;
+  --side: #f5f6fb;
+  --field: #f2f3fa;
+  --surface: #fff;
+  & .workspaceTop .rail button.projectSwitch {
+    color: white;
+  }
+  & .workspaceTop .rail button.projectSwitch span:nth-child(2):after,
+  & .serverRail small {
+    color: #bbbdd1;
+  }
+  & .workspaceTop button.findButton,
+  & .home24 .heading24 select {
+    background: #e2e4ef;
+    color: #303348;
+  }
+  & .home24 .events24 b {
+    color: #191a26;
+  }
+  & .home24 .events24 > div + div {
+    border-color: var(--line);
+  }
+  & .home24 .curve24 {
+    fill: #494b61;
+  }
+  & .botWorkspace .studio15 .preview15:not(.light15) .message15 {
+    color: white;
+  }
+  & .context24 {
+    color: white;
+  }
+}
+.app.workspace.minimal.nextUI {
+  &[data-wall="true"]::before {
+    display: block;
+  }
+  &[data-wall="true"]:has(.serverRail) > main {
+    background: transparent;
+  }
+  & .botWorkspace .peopleContent .notice24 {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--text);
+    min-height: 56px;
+    width: 100%;
+    padding: 12px 0;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: none;
+    text-align: left;
+  }
+  & .notice24 span {
+    margin-left: auto;
+    max-width: 52%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--muted);
+  }
+  & .notice24 svg {
+    color: var(--brand24);
+  }
+  & .botWorkspace .peopleContent .noticeDialog24 {
+    width: min(490px, 90vw);
+    max-height: 90vh;
+    padding: 24px;
+    margin: auto;
+    background: var(--card);
+    border-radius: 18px;
+    color: var(--text);
+  }
+  & .noticeDialog24[open] {
+    display: grid;
+    gap: 12px;
+  }
+  & .noticeDialog24 p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  & .noticeDialog24 .actions {
+    padding-top: 18px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--line);
+  }
+  & .botWorkspace .music .playBody .taskPanel:first-child > h3 {
+    display: block;
+  }
+  & .music .taskPanel:first-child .upNext {
+    padding: 0;
+    margin-top: 16px;
+  }
+  & .music .taskPanel:first-child .queueTrack {
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  & .music .taskPanel:first-child .queueTrack > div {
+    flex: 1 1 32%;
+    overflow: hidden;
+  }
+  & .music .taskPanel:first-child .queueTrack > div strong {
+    display: block;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+  & .music .playerRow .art14 {
+    background:
+      radial-gradient(circle at 70% 32%, #ffedbd 0 11%, transparent 12%),
+      linear-gradient(164deg, transparent 52%, #483d71 53% 71%, #30284c 72%),
+      linear-gradient(123deg, #5f54a1, #e39589);
+  }
+  & .music .playerRow img.art14 {
+    object-fit: cover;
+  }
+  & .chapterBody .rateField > svg {
+    flex: none;
+  }
+  & .workspaceTop button.findButton:hover {
+    outline: 1px solid var(--brand24);
+  }
+  & .serverRail button[aria-current] {
+    background: color-mix(in srgb, var(--accent) 23%, #211e32);
+  }
+  & .serverRail button[aria-current] svg {
+    color: #c8c0ff;
+  }
+  &
+    .botWorkspace
+    .diagnosticGrid
+    .checkActions[data-check="3"]
+    .actions:first-of-type
+    button:nth-child(-n + 2),
+  &
+    .diagnosticGrid
+    .checkActions[data-check="2"]
+    .actions:first-of-type
+    button:nth-child(n + 3),
+  &
+    .diagnosticGrid
+    .checkActions:is([data-check="1"], [data-check="4"])
+    > .actions:first-of-type,
+  &
+    .diagnosticGrid
+    .checkActions:is([data-check="1"], [data-check="2"], [data-check="3"])
+    > .actions:nth-of-type(2) {
+    display: none;
+  }
+}
+@media (max-width: 850px) {
+  .app.workspace.minimal.nextUI:has(.serverRail)
+    > .workspaceTop
+    button.findButton {
+    width: 44px;
+    padding: 12px;
+    & span {
+      display: none;
+    }
+  }
+  .app.workspace.minimal.nextUI:has(.serverRail) > main > article .pageHeading {
+    width: calc(100vw - 200px);
+  }
+}
+
+.coreRecovery {
+  position: fixed;
+  inset: auto 24px 24px auto;
+  z-index: 9999;
+  max-width: min(440px, 85vw);
+  padding: 14px 18px;
+  color: #fff;
+  background: #302f47;
+  border: 1px solid #9487ff;
+  border-radius: 12px;
+  box-shadow: 0 6px 26px #0004;
+}
+.coreRecovery button {
+  margin: 8px 0 0 12px;
+}

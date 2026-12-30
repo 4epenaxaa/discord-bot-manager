@@ -1,0 +1,46 @@
+.people17 fieldset {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.people17 article {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  margin: 12px 0;
+}
+.people17 .grid17 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  align-items: center;
+}
+.people17 input[type="checkbox"] {
+  display: inline-block;
+  width: 16px;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+.people17 input[type="color"] {
+  height: 38px;
+}
+.people17 footer div {
+  flex-shrink: 0;
+}
+.people17 hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.people17 button:disabled {
+  opacity: 0.55;
+}
+.people17 section:nth-child(2) {
+  background: var(--bg);
+}
+.people17 summary {
+  font-weight: 600;
+}
+.people17 textarea {
+  resize: vertical;
+}

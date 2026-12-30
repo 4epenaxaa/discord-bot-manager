@@ -1,0 +1,204 @@
+.app.workspace.minimal:has(.serverRail) .launchpad {
+  display: block;
+  & .serverHeading {
+    padding: 30px 34px 86px;
+    min-height: 212px;
+    border-radius: 18px;
+    color: #f5f6fb;
+  }
+  & .serverHeading h1 {
+    color: #f5f6fb;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 0;
+    font-size: 32px;
+  }
+  & .guildSelect select {
+    font-size: 34px;
+    color: #f5f6fb;
+    max-width: min(60vw, 690px);
+    text-overflow: ellipsis;
+  }
+  & .guildSelect option {
+    background: #202129;
+  }
+  & .statusLine {
+    margin: 8px 0 0;
+    color: #ddddec;
+  }
+  & .botControls > summary {
+    position: absolute;
+    inset: 134px auto auto 34px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 18px;
+    height: 46px;
+    color: #222139;
+    border: none;
+    border-radius: 10px;
+    background: #f4f3ff;
+    font-weight: 600;
+  }
+  & .botControls[open] {
+    margin-top: 16px;
+    background: var(--card);
+    padding: 16px;
+    border-radius: 14px;
+  }
+  & .botControls > summary:hover {
+    background: #dedaff;
+  }
+}
+.app.workspace.minimal .home24 {
+  display: grid;
+  gap: 26px;
+  margin-top: 26px;
+  & .panels24 {
+    display: grid;
+    grid-template-columns: minmax(0, 1.46fr) minmax(312px, 1fr);
+    gap: 24px;
+  }
+  & .panel24 {
+    display: flex;
+    flex-direction: column;
+    min-height: 360px;
+    margin: 0;
+    border: 0;
+    border-radius: 18px;
+    box-shadow: none;
+    padding: 22px 26px 16px;
+  }
+  & .heading24 select {
+    border: none;
+    background: #2e2f39;
+    color: var(--ink24);
+    width: 126px;
+    height: 38px;
+    min-height: 0;
+    padding: 0 12px;
+    font-size: 15px;
+    border-radius: 9px;
+  }
+  & .total24 {
+    margin: 14px 0;
+    color: var(--muted24);
+    font-size: 15px;
+  }
+  & .total24 strong {
+    font-size: 32px;
+    color: var(--ink24);
+    margin-right: 8px;
+    font-weight: 600;
+  }
+  & .curve24 {
+    width: 100%;
+    height: auto;
+    margin: auto;
+    fill: var(--muted24);
+    font-size: 14px;
+  }
+  & .events24 {
+    margin: 12px 0;
+    color: var(--muted24);
+  }
+  & .events24 > div {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-size: 14px;
+    min-height: 67px;
+  }
+  & .events24 > div + div {
+    border-top: 1px solid var(--line24);
+  }
+  & .events24 > div > div,
+  & .events24 b {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  & .events24 b {
+    display: block;
+    color: var(--ink24);
+    font-weight: 500;
+    font-size: 15px;
+  }
+  & time {
+    margin-left: auto;
+    font-size: 13px;
+  }
+  & .events24 .tile24 {
+    width: 40px;
+    border-radius: 12px;
+  }
+  & .link24 {
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto;
+    padding: 14px 0 0;
+    border: none;
+    border-top: 1px solid var(--line24);
+    background: none;
+    color: var(--brand24);
+    border-radius: 0;
+    font-size: 15px;
+  }
+  & .link24:hover {
+    text-decoration: underline;
+  }
+}
+@media (max-width: 1210px) {
+  .app.workspace.minimal .home24 .panels24 {
+    gap: 14px;
+    grid-template-columns: minmax(0, 1.3fr) minmax(294px, 1fr);
+  }
+  .app.workspace.minimal .home24 .panel24 {
+    padding-inline: 16px;
+  }
+}
+
+.app.workspace.minimal:has(.home24) {
+  &:before {
+    display: none;
+  }
+  & > main,
+  & > .workspaceTop {
+    background: var(--base24);
+    box-shadow: none;
+  }
+  & .railEnd button + button {
+    margin-top: 3px;
+  }
+}
+@media (max-width: 850px) {
+  .app.workspace.minimal .home24 .panels24 {
+    grid-template-columns: 1fr;
+  }
+  .app .metric24 .tile24 {
+    display: none;
+  }
+}
+
+.app.workspace.minimal.nextUI :is(.launchpad .serverHeading, .context24) {
+  background: #181a33;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* Only the landscape from the Figma preview, kept at a fixed aspect ratio. */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: -1;
+    width: min(100%, 1080px);
+    background:
+      linear-gradient(
+        90deg,
+        #181a33 max(22%, calc(100% - 690px)),
+        transparent max(55%, calc(100% - 375px))
+      ),
+      url("./banner.png") right -66px top -117px / 1540px auto no-repeat;
+  }
+}

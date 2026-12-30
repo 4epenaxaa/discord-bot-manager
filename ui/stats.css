@@ -1,0 +1,69 @@
+.stats13 .bar13,
+.stats13 .item13 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.stats13 .bar13 > * {
+  width: auto;
+  max-width: 100%;
+}
+.stats13 .tiles13 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+.tiles13 > div,
+.stats13 .item13 {
+  background: var(--card);
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  padding: 13px;
+  overflow-wrap: anywhere;
+}
+.tiles13 strong {
+  display: block;
+  font-size: 19px;
+  margin: 6px 0;
+}
+.stats13 small {
+  color: var(--muted);
+}
+
+.heat13 {
+  display: grid;
+  grid-template-columns: 26px repeat(24, minmax(0, 1fr));
+  gap: 3px;
+  margin: 12px 0;
+}
+.heat13 i {
+  background: var(--accent);
+  border-radius: 3px;
+  min-height: 17px;
+}
+.stats13 img {
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+}
+.stats13 .item13 span {
+  flex: 1;
+  min-width: 0;
+}
+.stats13 .list13 {
+  max-height: 410px;
+  overflow: auto;
+}
+.stats13 .item13 button {
+  color: var(--ink);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.stats13.mod11 .bar13 :is(select,input){width:auto;flex:1;min-width:120px}
+.stats13 .modbox summary{cursor:pointer}
+.stats13 .modbox input:not([type="checkbox"]){max-width:100%}

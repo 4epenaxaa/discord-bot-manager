@@ -1,0 +1,119 @@
+.app.workspace.nextUI {
+  & .guide29 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    & > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+    & h2,
+    & h3,
+    & p {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    gap: 16px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  & .guide29 :is(h2, h3, p, .setupProgress, .actions, .steps20) {
+    margin: 0;
+  }
+  & .guide29 .setupProgress {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  & .guide29 progress {
+    flex: 1;
+    min-width: 0;
+    height: 9px;
+    accent-color: var(--accent);
+  }
+  &
+    .guide29
+    :is(.guideHead, .actions, .steps20, .guideHead strong, .lessonList) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  & .guide29 .guideHead {
+    justify-content: space-between;
+  }
+  & .guide29 .steps20 {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 16px;
+  }
+  & .guide29 .steps20 span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 14px;
+  }
+  & .guide29 .steps20 span[data-active="true"] {
+    color: var(--text);
+    font-weight: 700;
+  }
+  & .guide29 .lessonList button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 8px 12px;
+  }
+  & .guide29 .lessonList button[aria-pressed="true"] {
+    background: var(--active24);
+    color: var(--text);
+    border-color: var(--accent);
+  }
+  & .guide29 .lessonHint {
+    background: var(--base24);
+    border-radius: 12px;
+    padding: 16px;
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+  }
+  & .guide29 form {
+    display: grid;
+    gap: 14px;
+  }
+  & .guide29 form input[type="password"] {
+    width: 100%;
+    margin: 0;
+  }
+  & .guide29 .intentRows small {
+    display: block;
+    color: var(--muted);
+  }
+  & .guide29 .intentRows > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  & .guide29 .intentRows b[data-ready="true"] {
+    color: var(--text);
+  }
+  & .guide29 button,
+  & .guideReturn button,
+  & .openGuide29 {
+    max-width: 100%;
+    white-space: normal;
+  }
+  & .guide29 select {
+    max-width: 100%;
+  }
+  & .guideReturn {
+    margin-top: 16px;
+  }
+  & .openGuide29 {
+    margin-bottom: 12px;
+  }
+}

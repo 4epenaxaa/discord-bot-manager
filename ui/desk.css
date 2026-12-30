@@ -1,0 +1,1429 @@
+/* Single-column desktop workspace */
+.app.workspace.minimal {
+  --radius: 7px;
+  --desk: var(--ink);
+  --field: var(--side);
+  --measure: min(81vw, 1760px);
+  --edge: max(4vw, calc((100vw - var(--measure)) / 2));
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  font-family: "Segoe UI Variable", "Segoe UI", sans-serif;
+  font-size: var(--type, 16px);
+}
+.workspace.minimal[data-theme="dark"] {
+  --bg: #313338;
+  --side: #2b2d31;
+  --card: #2b2d31;
+  --rail: #232428;
+  --field: #1e1f22;
+  --line: #494b51;
+  --text: #f2f3f5;
+  --muted: #b5bac1;
+  --ink: #b6baff;
+  --surface: #292b30;
+}
+.app.workspace.minimal > main {
+  grid-area: 2/1;
+  min-height: 0;
+  padding: 18px 0 42px;
+  overflow: auto;
+  scrollbar-gutter: stable both-edges;
+}
+.app.workspace.minimal > main > article {
+  max-width: var(--measure);
+  margin: auto;
+  width: 100%;
+}
+.app.workspace.minimal > .workspaceTop {
+  grid-area: 1/1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 24px var(--edge) 8px;
+  background: transparent;
+  border: none;
+}
+.minimal .workspaceTop .rail {
+  flex: 0 1 auto;
+  max-width: 36%;
+  width: auto;
+  order: -1;
+}
+.minimal .workspaceTop .rail button.projectSwitch {
+  font-size: 17px;
+  font-weight: 650;
+  padding-left: 0;
+}
+.minimal .workspaceTop .rail button.projectSwitch :is(img, span:first-child) {
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+}
+.minimal .workspaceTop .rail .projectList {
+  inset: 66px auto auto var(--edge);
+}
+.minimal .workspaceTop .findButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  background: none;
+  border: 0;
+  color: var(--text);
+  font-weight: 500;
+  padding: 7px;
+}
+
+.app.workspace.minimal:has(.pageHeading) > .workspaceTop {
+  display: contents;
+}
+.app.workspace.minimal:has(.pageHeading) > .workspaceTop > button,
+.minimal:has(.pageHeading) .workspaceTop > .rail {
+  display: none;
+}
+.app.workspace.minimal:has(.pageHeading) > main {
+  padding-top: clamp(22px, 6vh, 60px);
+}
+
+.minimal .finder20 {
+  color: var(--text);
+}
+
+.workspace.app.minimal :is(button, input, textarea, select) {
+  font-family: inherit;
+}
+.workspace.app.minimal
+  :is(
+    select,
+    textarea,
+    input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"])
+  ) {
+  background: var(--field);
+  color: var(--text);
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: var(--control) 13px;
+  font-size: 1em;
+  max-width: 100%;
+  min-width: 0;
+}
+.minimal input[type="range"] {
+  accent-color: var(--accent);
+}
+.app.workspace.minimal button.primary {
+  background: var(--accent);
+  border: 0;
+  color: var(--contrast);
+  border-radius: 7px;
+  padding: 11px 18px;
+  font-weight: 600;
+}
+.app.workspace.minimal button.primary:hover:not(:disabled) {
+  filter: brightness(1.09);
+}
+
+.minimal .pageHeading {
+  margin: 0 0 30px;
+}
+.workspace.minimal .pageHeading .pagePath {
+  margin: 0 0 26px;
+}
+.workspace.minimal .pagePath button {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.workspace.minimal .pageHeading .pageSummary,
+.minimal .firstRun p {
+  margin: 8px 0;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.55;
+}
+.workspace.minimal .pageHeading .moduleState {
+  display: none;
+}
+.pageName,
+.minimal .preferencesNav,
+.minimal .localActions,
+.minimal .deskLinks,
+.minimal .botControls .connection,
+.minimal .botControls .connection span {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.pageName {
+  justify-content: space-between;
+}
+#moduleControl:empty {
+  display: none;
+}
+#moduleControl .master {
+  padding: 0;
+  margin: 0;
+}
+#moduleControl .master input {
+  appearance: none;
+  display: block;
+  width: 48px;
+  height: 25px;
+  border: 0;
+  border-radius: 18px;
+  background: #80848e;
+  cursor: pointer;
+  position: relative;
+}
+#moduleControl .master input:before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 19px;
+  height: 19px;
+  background: white;
+  border-radius: 50%;
+}
+#moduleControl .master input:checked {
+  background: var(--accent);
+}
+#moduleControl .master input:checked:before {
+  left: auto;
+  right: 3px;
+  transform: none;
+}
+#moduleControl .master input:after {
+  display: none;
+}
+.workspace.app.minimal
+  :is(
+    .pageHeading h1,
+    .serverHeading h1,
+    main > article > h1,
+    .backups > h2,
+    .firstRun h1
+  ) {
+  font-size: clamp(30px, 3vw, 40px);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+  color: var(--text);
+  margin: 0;
+}
+
+.workspace.minimal .launchpad {
+  position: relative;
+}
+.serverHeading {
+  padding-right: 210px;
+}
+.workspace.app.minimal .guildSelect {
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  width: fit-content;
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+.workspace.app.minimal .guildSelect select {
+  font-size: clamp(30px, 3vw, 40px);
+  font-weight: 750;
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0 36px 0 0;
+  width: auto;
+  field-sizing: content;
+  letter-spacing: -0.7px;
+  line-height: 1.35;
+  max-width: 100%;
+  margin: 0;
+}
+.guildSelect svg {
+  position: absolute;
+  right: 0;
+  pointer-events: none;
+}
+.minimal .statusLine {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 7px 0 22px;
+  color: var(--muted);
+  font-size: 16px;
+}
+.minimal .statusLine b {
+  display: none;
+}
+.minimal .statusLine span:before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #92969f;
+  margin-right: 10px;
+}
+.minimal .statusLine span[data-live="true"]:before {
+  background: #45b663;
+}
+.workspace.app.minimal .botControls {
+  background: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+.workspace.app.minimal .botControls > summary {
+  list-style: none;
+  position: absolute;
+  right: 0;
+  top: 6px;
+  border-radius: 7px;
+  padding: 12px 18px;
+  background: var(--field);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+}
+.minimal .botControls > summary:is(:hover, :focus-visible) {
+  filter: brightness(1.18);
+}
+.minimal .botControls > summary:before,
+.minimal .botControls > summary:after {
+  display: none;
+}
+.minimal .botControls .connection {
+  font-size: 14px;
+  gap: 18px;
+  color: var(--muted);
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.minimal .botControls .connection span {
+  gap: 6px;
+}
+.minimal .botControls .connection svg {
+  width: 16px;
+}
+.minimal .botControls .actions,
+.minimal .deskLinks {
+  margin: 12px 0 18px;
+}
+.minimal .deskLinks button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.workspace.app.minimal :is(.chapterBody > div > h2) + * {
+  min-width: 0;
+}
+
+.workspace.app.minimal
+  :is(.chapterBody > div > h2)
+  + :is(button, .settingRow, .rowDetails) {
+  border-top: 1px solid var(--line);
+}
+.minimal .settingRow > span,
+.minimal .rowDetails > summary span {
+  margin-left: auto;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.minimal .chapter {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.minimal .drill:after,
+.minimal .rowDetails > summary:after {
+  content: "›";
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--muted);
+  margin-left: 4px;
+}
+.workspace.app.minimal .rowDetails {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+}
+.minimal .rowDetails > summary {
+  list-style: none;
+}
+.minimal .rowDetails[open] > summary:after {
+  transform: rotate(90deg);
+}
+.workspace.app.minimal :is(.settingRow, .permissionRow) input[type="checkbox"] {
+  order: 1;
+}
+.workspace.app.minimal
+  :is(.settingRow, .composeTarget label, .channelStrip label)
+  select,
+.workspace.app.minimal .rateField > span {
+  width: 215px;
+  max-width: 55%;
+  margin: 0 0 0 auto;
+  font-size: 16px;
+  flex-shrink: 0;
+  font-weight: 400;
+}
+.workspace.app.minimal .rateField > span {
+  background: var(--field);
+  border: none;
+  display: flex;
+  align-items: center;
+  border-radius: 7px;
+}
+.workspace.app.minimal .rateField input {
+  margin: 0;
+  min-width: 0;
+  font-weight: 400;
+}
+.minimal .chapter .saveDock,
+.minimal .localActions {
+  position: static;
+  bottom: 0;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  justify-content: flex-end;
+  z-index: 3;
+}
+.minimal .chapterBody > output,
+.minimal output[role="status"] {
+  color: var(--muted);
+}
+.minimal .setupHint {
+  border-radius: 6px;
+  background: var(--side);
+  margin: 15px 0;
+}
+.minimal .stats13 .statCharts {
+  display: block;
+}
+.workspace.app.minimal .statCharts > .modbox {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.workspace.app.minimal .stats13 .tiles13 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 16px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.workspace.app.minimal .stats13 .tiles13 > div {
+  background: none;
+  padding: 0;
+  display: block;
+  border: none;
+}
+.workspace.app.minimal .tiles13 > div strong {
+  font-size: clamp(24px, 2.4vw, 34px);
+  margin-top: 6px;
+}
+.workspace.app.minimal .tiles13 > div small {
+  font-size: 15px;
+}
+.minimal .statCharts .modbox {
+  position: relative;
+}
+.minimal .statCharts .bar13 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-direction: row-reverse;
+}
+.workspace.app.minimal .statCharts select {
+  max-width: 220px;
+}
+.minimal .activityLine {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  margin: 20px 0;
+}
+.activityLine text {
+  fill: var(--muted);
+  font-size: 13px;
+}
+.minimal .reportActions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.minimal .stats13 .chapterBody {
+  display: flex;
+  flex-direction: column;
+}
+.minimal .reportActions:not(:has(input)) {
+  order: 5;
+}
+.minimal .channelStrip > svg,
+.minimal .music .taskPanel:first-child > h3,
+.minimal .music .taskPanel h3 svg {
+  display: none;
+}
+.workspace.app.minimal .music :is(.taskPanel, .channelStrip, .rows14, .now14) {
+  padding: 0;
+  background: transparent;
+  border: none;
+  margin: 0;
+}
+.workspace.app.minimal .music .taskColumns {
+  display: block;
+}
+.workspace.app.minimal .songSearch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 6px;
+}
+.workspace.app.minimal .songSearch input {
+  flex: 1;
+  margin: 0;
+}
+.workspace.app.minimal .music .providers.morePlayback button {
+  background: none;
+  border: none;
+  padding: 6px 10px 6px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.workspace.app.minimal .music .taskPanel:last-child {
+  padding-top: 0;
+  border: none;
+}
+.workspace.app.minimal .music .transport button {
+  padding: 9px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: none;
+}
+.workspace.app.minimal
+  .music
+  .transport
+  :is([data-command="pause"], [data-command="resume"], [aria-pressed="true"]) {
+  background: var(--accent);
+  color: var(--contrast);
+}
+.workspace.app.minimal .music .volumeSlider {
+  white-space: nowrap;
+  width: min(100%, 265px);
+  flex-direction: row;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.workspace.app.minimal .music input[type="range"] {
+  appearance: auto;
+  width: 100%;
+  height: 6px;
+  padding: 0;
+  accent-color: var(--accent);
+}
+.workspace.app.minimal .music .volumeSlider input {
+  min-width: 0;
+  flex: 1;
+  max-width: 170px;
+}
+.minimal .music .song14 {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.minimal .music .taskPanel:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.minimal .music .taskPanel:last-child > :is(h3, .now14, .rows14, p) {
+  width: 100%;
+}
+.minimal .music .volumeSlider {
+  margin-left: auto;
+}
+.minimal .music .preciseSeek {
+  order: 1;
+}
+.workspace.app.minimal .inlineEditor.studio15 {
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  gap: 12px;
+  height: auto;
+  background: none;
+}
+.workspace.app.minimal .studio15.inlineEditor > main {
+  display: block;
+  overflow: visible;
+}
+.workspace.app.minimal .studio15.inlineEditor > main > section {
+  padding: 0;
+  background: none;
+  overflow: visible;
+  max-height: none;
+  position: static;
+  border: none;
+}
+.workspace.app.minimal .studio15.inlineEditor > header {
+  order: 2;
+  background: none;
+  padding: 10px 0;
+  border: 0;
+}
+.workspace.app.minimal .studio15.inlineEditor > footer {
+  position: static;
+  background: none;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+.workspace.app.minimal .studio15 .composeText {
+  background: var(--field);
+  padding: 10px 16px;
+  border-radius: 7px;
+}
+.workspace.app.minimal .studio15 .composeText :is(.format15, textarea, button) {
+  background: none;
+}
+.workspace.app.minimal .studio15 .composeText textarea#main15 {
+  min-height: 105px;
+  background: none;
+}
+.workspace.app.minimal .studio15 .composeTarget {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.workspace.app.minimal .studio15 .composeTarget label:first-child {
+  font-size: 14px;
+  color: var(--muted);
+}
+.workspace.app.minimal .studio15 .composeTarget label:first-child select {
+  font-size: 14px;
+}
+.workspace.app.minimal .studio15 .message15 {
+  background: none;
+  padding: 0;
+  min-height: 60px;
+  color: var(--text);
+}
+.workspace.app.minimal .studio15 .light15 .message15 {
+  background: white;
+  color: #232428;
+  padding: 16px;
+}
+.workspace.app.minimal .studio15 .who15 img {
+  width: 36px;
+  height: 36px;
+}
+.workspace.app.minimal .studio15 .preview15 .tools15 strong {
+  margin: 10px auto 10px 0;
+}
+.workspace.app.minimal .studio15 footer .primary {
+  background: var(--accent);
+  color: var(--contrast);
+}
+.workspace.app.minimal .studio15 details:not(.block15) {
+  display: block;
+  border: 0;
+  padding: 6px 0;
+  margin: 0;
+}
+.minimal .studio15 .preview15 {
+  border-top: 1px solid var(--line);
+}
+.workspace.app.minimal .studio15 .format15 button:hover {
+  background: var(--card);
+}
+.workspace.app.minimal .studio15 .composeText span {
+  font-size: 13px;
+}
+
+.workspace.app.minimal .inlineEditor.access16 {
+  display: block;
+  height: auto;
+  overflow: visible;
+}
+.workspace.app.minimal .inlineEditor.access16 > main {
+  display: grid;
+  grid-template-columns: minmax(200px, 25%) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  overflow: visible;
+}
+.workspace.app.minimal .inlineEditor.access16 > main > section {
+  padding: 0;
+  background: none;
+  border: none;
+  overflow: visible;
+}
+.workspace.app.minimal
+  .inlineEditor.access16:not(.people17)
+  > main
+  > section:first-child {
+  position: sticky;
+  top: 10px;
+  max-height: calc(100vh - 100px);
+  padding-right: 14px;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+}
+.workspace.app.minimal .inlineEditor.access16 > footer {
+  position: static;
+  bottom: 0;
+  background: var(--bg);
+  z-index: 3;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+}
+.workspace.app.minimal .inlineEditor.people17 > main {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.workspace.app.minimal .inlineEditor.people17 > main > section:first-child {
+  margin: 0;
+}
+.workspace.app.minimal
+  .inlineEditor.people17
+  > main
+  > section:first-child
+  button {
+  border-radius: 0;
+  padding: 13px 0;
+  margin: 0;
+  font-size: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.workspace.app.minimal
+  .inlineEditor.people17
+  > main
+  > section:first-child
+  button[aria-pressed="true"] {
+  display: none;
+}
+.workspace.app.minimal .inlineEditor.people17 .peopleContent article {
+  background: none;
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+  border-radius: 0;
+}
+.workspace.app.minimal .inlineEditor.people17 .peopleContent details {
+  background: none;
+  margin: 12px 0;
+  padding: 8px 0;
+}
+.workspace.app.minimal .inlineEditor.people17 .peopleContent summary {
+  color: var(--text);
+  font-size: 15px;
+}
+.workspace.app.minimal .commandPage .taskColumns {
+  display: block;
+}
+.workspace.app.minimal .commandPage .taskPanel {
+  padding: 12px 0;
+  background: none;
+}
+.workspace.app.minimal .commandPage .taskPanel label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 15px;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+  margin: 0;
+  font-size: 15px;
+  color: var(--text);
+}
+.workspace.app.minimal .commandPage .taskPanel select {
+  max-width: 48%;
+  margin: 0;
+}
+.workspace.app.minimal .commandPage h2 {
+  margin-top: 0;
+}
+.minimal .preferencesNav {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+  margin: 12px 0 24px;
+  gap: 6px;
+}
+.minimal .preferencesNav button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 10px 12px;
+}
+.minimal .preferencesNav button[aria-current="page"] {
+  background: var(--field);
+}
+.workspace.app.minimal
+  :is(
+    .settings20 > section,
+    .lookGrid > section,
+    .themeTools,
+    .checkActions,
+    .checkResults,
+    .installGuide,
+    .hostForm,
+    .projectShelf .projectRow,
+    .inviteCard,
+    .backupTools,
+    .installLayout,
+    .serverInstall,
+    .stats13 .statCharts,
+    .archiveHeading,
+    .backupOverview > div,
+    .setup20
+  ) {
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  border-radius: 0;
+}
+.workspace.app.minimal
+  :is(
+    .lookGrid,
+    .localSettings,
+    .projectShelf,
+    .installLayout,
+    .diagnosticGrid
+  ) {
+  display: block;
+}
+.workspace.app.minimal
+  :is(
+    .lookGrid > section,
+    .themeTools,
+    .localSettings > section,
+    .checkResults,
+    .checkActions,
+    .installGuide,
+    .hostForm,
+    .inviteCard,
+    .backupTools,
+    .setup20,
+    .remote,
+    .archiveHeading,
+    .tokenSetup
+  ) {
+  margin-top: 32px;
+}
+.workspace.app.minimal
+  :is(
+    .lookGrid,
+    .themeTools,
+    .localSettings,
+    .checkResults,
+    .checkActions,
+    .inviteCard,
+    .installGuide,
+    .hostForm,
+    .remote,
+    .setup20
+  )
+  :is(h2, h3) {
+  font-size: 22px;
+  letter-spacing: -0.3px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 14px;
+}
+.workspace.app.minimal :is(.localSettings .dashHeading, .installGuide h3) svg {
+  display: none;
+}
+.workspace.app.minimal .localSettings .dashHeading {
+  margin: 0;
+}
+.workspace.app.minimal .localSettings .check {
+  min-height: 54px;
+}
+.workspace.app.minimal .localSettings .check input[type="checkbox"] {
+  order: 1;
+}
+.workspace.app.minimal .localSettings .localActions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.minimal .checkActions .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.minimal .checkActions select {
+  max-width: 350px;
+}
+.workspace.app.minimal .projectShelf .projectRow {
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+.workspace.app.minimal .projectShelf .projectRow:hover {
+  outline: none;
+  background: var(--side);
+}
+.minimal .projectShelf .projectPhase {
+  font-style: normal;
+  color: var(--muted);
+  font-size: 14px;
+}
+.minimal .projectShelf .projectPhase[data-live="true"] {
+  color: #44c482;
+}
+.workspace.app.minimal .projectShelf > .primary {
+  min-height: 0;
+  margin: 0 0 16px;
+}
+.workspace.app.minimal .backupOverview {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 24px 0;
+}
+.workspace.app.minimal .backups .storageLocation {
+  margin: 10px 0;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.workspace.app.minimal .backups .storageLocation summary {
+  color: var(--text);
+}
+.workspace.app.minimal .archiveHeading {
+  margin-bottom: 20px;
+}
+.workspace.app.minimal .lookGrid .themes {
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+}
+.workspace.app.minimal .sampleRows {
+  display: grid;
+  align-content: center;
+  gap: 7px;
+}
+.workspace.app.minimal .sampleRows i {
+  height: 5px;
+  margin: 0;
+}
+.workspace.app.minimal .lookGrid .example {
+  max-width: 530px;
+  background: var(--side);
+}
+.workspace.app.minimal .hostForm .vpsFields {
+  display: block;
+}
+.workspace.app.minimal
+  .hostForm
+  :is(.vpsFields label, label:has(> input[type="password"])):not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  margin: 0;
+}
+.workspace.app.minimal
+  .hostForm
+  :is(.vpsFields label, label:has(> input[type="password"]))
+  input {
+  margin: 0;
+  width: 48%;
+}
+.workspace.app.minimal .hostForm .quickInstall {
+  width: auto;
+  margin: 18px 0;
+}
+.minimal .intentRows > div {
+  background: none;
+}
+.minimal .setupProgress {
+  display: flex;
+  gap: 14px;
+  margin: 14px 0;
+}
+.minimal .firstRun {
+  max-width: 620px;
+  margin: 10vh auto;
+  background: none;
+  box-shadow: none;
+}
+.minimal .firstRun ol {
+  margin: 20px auto;
+  line-height: 2;
+  text-align: left;
+  width: fit-content;
+}
+.minimal .firstRun button {
+  margin: 10px auto;
+}
+.minimal .tokenSetup summary {
+  font-size: 21px;
+  font-weight: 650;
+}
+.workspace.app.minimal .journal12 .auditCategories {
+  display: block;
+}
+.workspace.app.minimal .journal12 .auditCategories > button {
+  display: flex;
+  width: 100%;
+  padding: 14px 0;
+  border-radius: 0;
+  background: none;
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+  gap: 18px;
+  font-size: 16px;
+  color: var(--text);
+}
+.workspace.app.minimal .auditCategories button strong {
+  margin-left: auto;
+  font-size: 16px;
+}
+.workspace.app.minimal .auditCategories i {
+  width: 18%;
+  background: var(--field);
+}
+.workspace.app.minimal .auditCategories b {
+  background: var(--accent);
+}
+.workspace.app.minimal :is(.modbox, .rules11, .check17) label {
+  line-height: 1.45;
+}
+.workspace.app.minimal .commandPage .modtabs,
+.workspace.app.minimal .backupTools .modtabs {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: none;
+  padding: 0;
+  margin-bottom: 16px;
+}
+.workspace.app.minimal
+  :is(.commandPage, .backupTools)
+  .modtabs
+  button[aria-pressed="true"] {
+  background: var(--field);
+  color: var(--text);
+}
+.workspace.app.minimal [hidden] {
+  display: none !important;
+}
+@media (max-width: 1050px) {
+  .workspace.app.minimal {
+    --measure: 89vw;
+  }
+  .workspace.app.minimal .preferencesNav button {
+    font-size: 14px;
+    padding: 8px;
+  }
+  .workspace.app.minimal .inlineEditor.access16 > main {
+    gap: 15px;
+  }
+}
+@media (max-width: 780px) {
+  .workspace.app.minimal {
+    --measure: 92vw;
+  }
+  .minimal .workspaceTop .rail {
+    max-width: 26%;
+  }
+  .minimal .workspaceTop .findButton span,
+  .minimal .preferencesNav svg {
+    display: none;
+  }
+  .minimal .serverHeading {
+    padding-right: 0;
+  }
+  .workspace.app.minimal .botControls > summary {
+    position: static;
+    width: fit-content;
+    margin-bottom: 12px;
+  }
+  .workspace.app.minimal .inlineEditor.access16:not(.people17) > main {
+    grid-template-columns: 160px minmax(0, 1fr);
+  }
+
+  .workspace.app.minimal .stats13 .tiles13 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.workspace.app.minimal .music .channelStrip {
+  grid-template-columns: minmax(0, 1fr);
+}
+.workspace.app.minimal .music .channelStrip label {
+  width: 100%;
+  flex-direction: row;
+}
+.workspace.app.minimal .music .channelStrip label select {
+  width: min(48%, 310px);
+  flex: none;
+}
+.workspace.app.minimal #module-vps .vps {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
+/* Align the form with its heading. Keep actions in normal flow. */
+.app.workspace.minimal main article article {
+  max-width: none;
+  margin-inline: 0;
+}
+.workspace.app.minimal .pageHeading {
+  margin: 0 0 12px;
+  padding: 0;
+}
+.workspace.app.minimal .pageHeading .pagePath {
+  margin-bottom: 20px;
+}
+.workspace.app.minimal .pageHeading .pageSummary {
+  margin-bottom: 0;
+}
+.workspace.app.minimal .chapterBody > :first-child > h2:first-child,
+.workspace.app.minimal .peopleContent > h2:first-child {
+  margin-top: 16px;
+}
+.workspace.app.minimal .inlineEditor.people17 > main {
+  display: contents;
+}
+.workspace.app.minimal .people17.inlineEditor {
+  display: flex;
+  flex-direction: column;
+}
+.workspace.app.minimal .people17.inlineEditor > footer {
+  margin-top: 18px;
+  order: 1;
+}
+
+/* Player */
+.workspace.app.minimal .music {
+  .songSearch {
+    position: relative;
+    margin: 15px 0 0;
+  }
+  .songSearch > svg {
+    position: absolute;
+    left: 14px;
+    pointer-events: none;
+    color: var(--muted);
+  }
+  .songSearch input {
+    padding-left: 44px;
+  }
+  .channelStrip label select {
+    width: 25%;
+    min-width: 220px;
+  }
+  .trackOptions {
+    background: transparent;
+    border: none;
+    margin: 0;
+    padding: 0;
+  }
+  .trackOptions summary {
+    color: var(--muted);
+    font-size: 14px;
+    cursor: pointer;
+    padding: 7px 0;
+  }
+  .taskPanel:last-child > h3 {
+    margin: 18px 0 6px;
+  }
+  .playerRow {
+    width: 100%;
+    display: grid;
+    grid-template-columns:
+      clamp(84px, 7vw, 118px) minmax(0, 1fr)
+      max-content minmax(175px, 22%);
+    gap: 10px 20px;
+    align-items: center;
+  }
+  .playerRow .now14 {
+    display: contents;
+  }
+  .playerRow .art14 {
+    grid-area: 1/1/3/2;
+    display: grid;
+    place-items: center;
+    background: var(--side);
+    color: var(--ink);
+    font-size: 28px;
+    aspect-ratio: 1;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+  .trackName {
+    grid-area: 1/2;
+    min-width: 0;
+    display: grid;
+    gap: 4px;
+  }
+  .trackName > * {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .trackName strong {
+    font-size: 19px;
+  }
+  .trackName span,
+  .queueTrack div span {
+    color: var(--muted);
+  }
+  .transport {
+    grid-area: 1/3;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: nowrap;
+    margin: 0;
+  }
+  .transport button {
+    padding: 10px;
+    margin: 0;
+  }
+  .transport button svg {
+    fill: currentColor;
+  }
+  .volumeSlider {
+    margin: 0;
+    grid-area: 1/4;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  .timeline {
+    grid-area: 2/2/3/-1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 7px;
+    align-items: center;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .timeline input {
+    grid-area: 1/1/2/-1;
+    margin: 0;
+  }
+  .timeline span:last-child {
+    text-align: right;
+  }
+  .upNext {
+    order: 1;
+  }
+  .upNext .song14 {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 18px;
+    margin: 0;
+    padding: 6px 0;
+    min-height: 48px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .upNext .song14 h3 {
+    margin: 0;
+  }
+  .upNext button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    margin: 0;
+    background: none;
+    border: 0;
+  }
+  .queueTrack div {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+  .queueTrack .grab {
+    cursor: grab;
+    color: var(--muted);
+    display: flex;
+    padding: 5px;
+  }
+  .grab svg {
+    pointer-events: none;
+  }
+  .queueTrack:not(:hover, :focus-within) button:not(:last-child) {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .preciseSeek,
+  .stopVoice {
+    order: 2;
+    margin: 14px 0;
+  }
+  .stopVoice {
+    margin-left: auto;
+  }
+}
+
+.workspace.app.minimal[data-theme="dark"] .music input[type="range"] {
+  color-scheme: dark;
+}
+.workspace.app.minimal .music .channelStrip .voiceCaption {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.workspace.app.minimal .music .channelStrip .voiceCaption svg {
+  flex: none;
+  color: var(--muted);
+}
+.workspace.app.minimal .music .channelStrip label select {
+  padding-left: 14px;
+  text-overflow: ellipsis;
+  opacity: 1;
+  color: var(--text);
+}
+.workspace.app.minimal .music .channelStrip label select:disabled {
+  cursor: default;
+}
+.workspace.app.minimal .music .timeline input {
+  cursor: pointer;
+}
+.workspace.app.minimal .music .queueTrack:has(.grab:active) {
+  background: var(--side);
+}
+.workspace.app.minimal .music .queueTrack button:hover:not(:disabled) {
+  background: var(--side);
+}
+.workspace.app.minimal
+  .music
+  .taskPanel:last-child
+  .upNext
+  .song14:first-child {
+  margin-top: 16px;
+  padding-bottom: 12px;
+}
+.workspace.app.minimal .music .taskPanel:last-child .upNext h3 {
+  margin: 0;
+}
+@media (min-width: 1500px) {
+  .workspace.app.minimal {
+    .guildSelect select,
+    .pageHeading h1 {
+      font-size: clamp(42px, 2.7vw, 52px);
+    }
+    .workspaceTop {
+      padding-top: 32px;
+      padding-bottom: 18px;
+    }
+    .workspaceTop .rail button.projectSwitch :is(img, span:first-child) {
+      width: 44px;
+      height: 44px;
+    }
+    .workspaceTop .rail button.projectSwitch,
+    .statusLine,
+    .pageHeading .pageSummary,
+    .botControls > summary {
+      font-size: 20px;
+    }
+    .botControls > summary {
+      top: 14px;
+      padding: 15px 24px;
+    }
+    .serverHeading {
+      padding-right: 265px;
+    }
+
+    .statusLine {
+      margin-bottom: 28px;
+    }
+
+    :is(.settingRow, .channelStrip label, .rowDetails > summary) {
+      font-size: 19px;
+      min-height: 64px;
+    }
+    .music .trackName strong {
+      font-size: 23px;
+    }
+    .music .queueTrack {
+      font-size: 18px;
+      min-height: 58px;
+    }
+    .music .transport button {
+      padding: 15px;
+    }
+    .music .playerRow .volumeSlider {
+      width: 100%;
+      justify-self: end;
+    }
+    .music .volumeSlider input {
+      max-width: 235px;
+    }
+    .music .taskPanel:last-child > h3 {
+      margin: 26px 0 12px;
+    }
+  }
+}
+.workspace.app.minimal .music .playerRow .volumeSlider {
+  justify-self: end;
+}
+.workspace.app.minimal .music .playerRow input[type="range"] {
+  color-scheme: dark;
+  accent-color: var(--accent);
+}
+.workspace.app.minimal[data-theme="light"]
+  .music
+  .playerRow
+  input[type="range"] {
+  color-scheme: light;
+}
+@media (min-width: 1500px) {
+}
+
+.workspace.app.minimal .serverInstall .hostForm label.rememberSSH {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  cursor: pointer;
+}
+.workspace.app.minimal .hostForm .rememberSSH input[type="checkbox"] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.workspace.app.minimal .serverInstall > .remote {
+  margin: 0 0 20px;
+}

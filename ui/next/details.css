@@ -1,0 +1,1566 @@
+.app.workspace.minimal.nextUI > main > article .detail24 {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+  & > button.open24 {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    min-height: 50px;
+    text-align: left;
+    border: none;
+    background: none;
+    border-radius: 0;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 500;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  & > button.open24 > svg:last-child {
+    margin-left: auto;
+    color: var(--brand24);
+    flex: none;
+  }
+  & > button.open24:hover {
+    color: var(--brand24);
+  }
+  & > button.event24 {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr 1fr 1fr 18px;
+    font-size: 14px;
+  }
+  & dialog.sheet24 {
+    width: min(540px, 92vw);
+    height: min(590px, 90vh);
+    min-width: 0;
+    max-height: 90vh;
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    position: fixed;
+    inset: 0;
+    background: var(--card);
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    box-shadow: 0 20px 70px #0006;
+    color: var(--text);
+  }
+  & dialog.sheet24:not([open]) {
+    display: none;
+  }
+  & dialog.sheet24[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  & dialog.sheet24:has(.heat13, .modgrid, .media15, .block15) {
+    width: min(860px, 92vw);
+  }
+  & dialog.sheet24 > header,
+  & dialog.sheet24 > footer {
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 27px;
+    margin: 0;
+    background: var(--card);
+    border: none;
+    flex: none;
+  }
+  & dialog.sheet24 > footer {
+    border-top: 1px solid var(--line);
+    justify-content: space-between;
+    margin-top: auto;
+  }
+  & dialog.sheet24 > header strong {
+    font-size: 20px;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+  }
+  & dialog.sheet24 > header button {
+    padding: 8px;
+    min-width: 0;
+    flex: none;
+    background: none;
+    border: 0;
+  }
+  & dialog.sheet24 .sheetBody24 {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    min-height: 0;
+    width: 100%;
+    max-width: none;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 4px 27px 24px;
+    margin: 0;
+    border: none;
+    background: var(--card);
+    color: var(--text);
+  }
+  & .sheetBody24 > .previewMessage {
+    padding: 0;
+    background: transparent;
+    overflow-wrap: anywhere;
+  }
+  & .sheetBody24 > .previewMessage p {
+    border-radius: 10px;
+    padding: 12px;
+    background: var(--field);
+    margin: 8px 0;
+  }
+  & .sheetBody24 :is(input, textarea, select) {
+    max-width: 100%;
+  }
+  & .sheetBody24 > :not([hidden]) {
+    flex-shrink: 0;
+  }
+}
+.app.workspace.minimal.nextUI .botWorkspace .chapterBody {
+  & .xpCard {
+    border-radius: 16px;
+    max-width: 100%;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    padding: 18px;
+  }
+  & .xpCard h2 {
+    margin-top: 0;
+  }
+  & .xpLine,
+  & .modgrid,
+  & .grid17,
+  & .fields25 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(178px, 100%), 1fr));
+    gap: 12px;
+    align-items: end;
+    max-width: 100%;
+  }
+  & .xpLine > *,
+  & .modgrid > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  & .modbox {
+    border: none;
+    background: none;
+    max-width: none;
+    min-width: 0;
+  }
+  & .modbox + .modbox {
+    border-top: 1px solid var(--line);
+    margin-top: 14px;
+    padding-top: 14px;
+  }
+  & .check {
+    min-height: 46px;
+  }
+  & .project {
+    width: 100%;
+    text-align: left;
+    padding: 14px;
+    border: none;
+    border-bottom: 1px solid var(--line);
+  }
+}
+.app.workspace.minimal.nextUI
+  :is(.entityMenu, .finder20, .projectList):popover-open,
+.app.workspace.minimal.nextUI dialog[open] {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 14px 52px #0005;
+  color: var(--text);
+}
+.app.workspace.minimal.nextUI .entityOption {
+  padding: 10px 12px;
+  border-radius: 9px;
+}
+.app.workspace.minimal.nextUI .entityOption:hover {
+  background: var(--field);
+  color: var(--brand24);
+}
+@media (max-width: 1250px) {
+  .app.workspace.minimal.nextUI .botWorkspace .chapter > .quick24 {
+    grid-row: 3;
+    grid-column: 1;
+  }
+}
+
+.app.workspace.minimal.nextUI > main > article {
+  & .lookGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(270px, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+  & .lookGrid > section,
+  & .lookActions24 {
+    border-radius: 16px;
+    background: var(--card);
+    padding: 24px;
+    min-width: 0;
+  }
+  & .lookGrid .themes {
+    grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+    gap: 10px;
+  }
+  & .lookGrid .themeTools {
+    padding: 0;
+  }
+  & .lookGrid h2 {
+    font-size: 20px;
+    margin-top: 0;
+  }
+  & .lookGrid .actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  & .lookGrid .actions > * {
+    max-width: 100%;
+    min-width: 0;
+  }
+  & .profileEditor,
+  .remote,
+  .vpsReport {
+    border-radius: 16px;
+    background: var(--card);
+    padding: 20px;
+    margin: 16px 0;
+  }
+  & .remote .actions {
+    gap: 10px;
+    display: flex;
+    flex-wrap: wrap;
+  }
+  & .remote .actions button {
+    min-height: 44px;
+  }
+  & .botWorkspace .chapter .chapterBody > .chapterTitle + div > h3:first-child {
+    margin-top: 0;
+  }
+  & .diagnosticGrid ol {
+    padding-left: 22px;
+    line-height: 2;
+    color: var(--muted);
+  }
+  & .botWorkspace .modtabs button[aria-pressed="true"],
+  & .botWorkspace .peopleIndex button[aria-pressed="true"] {
+    box-shadow: none;
+    border-left: 0;
+  }
+  & .studio15 .sheetBody24 > .block15 {
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--field);
+  }
+  & .studio15 .sheetBody24 textarea {
+    width: 100%;
+    min-height: 110px;
+  }
+  & .peopleContent .grid17 > label {
+    min-width: 0;
+  }
+  & .peopleContent .grid17 :is(input, select) {
+    max-width: 100%;
+  }
+}
+@media (max-width: 1160px) {
+  .app.workspace.minimal.nextUI > main > article .lookGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.workspace:not(.nextUI) .lookActions24 {
+  display: contents;
+}
+
+.app.workspace.minimal.nextUI > main > article {
+  & .context24 .choose24 {
+    width: fit-content;
+    max-width: 90%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+  }
+  & .context24 .choose24 select {
+    appearance: none;
+    field-sizing: content;
+    background: none;
+    border: 0;
+    color: white;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.3;
+    min-height: 0;
+    padding: 0 28px 0 0;
+    margin: 0;
+    width: auto;
+    max-width: 100%;
+    text-overflow: ellipsis;
+  }
+  & .choose24 svg {
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+  }
+  & .choose24 option {
+    background: var(--card);
+    color: var(--text);
+  }
+  & .commandEditor main > section:not(.commandPage) .detail24 button {
+    margin: 0;
+    max-width: 100%;
+    width: auto;
+    box-sizing: border-box;
+  }
+  & .commandEditor main > section:not(.commandPage) .detail24 .open24 {
+    width: 100%;
+    padding-inline: 0;
+  }
+  &
+    .commandEditor
+    main
+    > section:not(.commandPage)
+    .detail24
+    .sheetBody24
+    > button {
+    margin: 0;
+    width: auto;
+    padding: 12px;
+  }
+  & .botWorkspace .back24 {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: auto;
+    background: none;
+    color: var(--brand24);
+    border: 0;
+    padding: 8px 0;
+  }
+  & .botWorkspace .chapter .saveDock {
+    flex-wrap: wrap;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  & .botWorkspace .chapter .saveDock .primary {
+    order: 2;
+  }
+  & .botWorkspace .chapter .saveDock[hidden] {
+    display: none;
+  }
+  & .botWorkspace .chapter .saveDock .primary:disabled {
+    opacity: 0.55;
+  }
+  & .peopleContent article .grid17 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(182px, 100%), 1fr));
+  }
+  & .peopleContent .notice24 {
+    padding-block: 14px;
+  }
+  & .botWorkspace .peopleContent .grid17 > label {
+    overflow-wrap: anywhere;
+  }
+  & .botWorkspace .peopleContent .grid17 > label select {
+    width: 100%;
+    min-width: 0;
+  }
+  & .botWorkspace .chapter .settingRow {
+    flex-wrap: wrap;
+  }
+  & .botWorkspace .chapter .settingRow span {
+    max-width: 100%;
+  }
+  & .botWorkspace .chapterBody .actions {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  & .botWorkspace .chapterBody input[type="number"] {
+    max-width: 100%;
+  }
+  & .chapterBody .detail24 > button.open24 > span {
+    margin-left: auto;
+    color: var(--muted);
+  }
+  & .chapterBody .detail24 > button.open24 > span + svg {
+    margin-left: 0;
+  }
+  & .chapterBody .detail24 > button.event24 > span {
+    margin: 0;
+  }
+  & .botWorkspace .chapterBody .master {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.app.workspace.minimal.nextUI > main > article .lookGrid {
+  & > section {
+    margin: 0;
+  }
+  & .accentTitle {
+    margin-top: 24px;
+  }
+}
+.app.workspace.minimal.nextUI .music .volumeSlider {
+  align-items: center;
+  & input[type="range"] {
+    margin: 0;
+  }
+}
+.app.workspace.minimal.nextUI .music .idleVolume {
+  margin: 16px 0 0;
+  justify-content: flex-start;
+  padding: 0;
+}
+.app.workspace.minimal.nextUI > main > article .lookActions24 {
+  & .actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  & .actions > button,
+  & > button,
+  & .actions > label {
+    display: flex;
+    align-items: center;
+    padding: 12px 0;
+    margin: 0;
+    background: none;
+    text-align: left;
+    justify-content: space-between;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    width: 100%;
+    border-radius: 0;
+    color: var(--text);
+    cursor: pointer;
+  }
+  & .actions > label input[type="file"] {
+    width: 118px;
+    color: transparent;
+    overflow: hidden;
+    padding: 0;
+    border: none;
+    background: none;
+  }
+  & .actions > label input::file-selector-button {
+    border: 0;
+    background: var(--field);
+    color: var(--brand24);
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+}
+
+.app.workspace.minimal.nextUI > main > article .botWorkspace {
+  & .detail24 > button.open24 > svg:first-child:not(:last-child),
+  & .category24 summary svg {
+    color: var(--brand24);
+    flex: none;
+  }
+  & .detail24 > button.open24 > .rowValue24 {
+    margin-left: auto;
+    max-width: 45%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  & .detail24 > button.open24 > .rowValue24 + svg {
+    margin-left: 0;
+  }
+  & .commandEditor main .category24 {
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    padding: 7px 0;
+  }
+  & .commandEditor main .category24 summary {
+    gap: 14px;
+    color: var(--text);
+    font-weight: 500;
+    justify-content: flex-start;
+  }
+  & .category24 summary span {
+    margin-left: auto;
+  }
+  & .catalogTools24 {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  & .catalogTools24 :is(input, select) {
+    min-width: 0;
+    width: 100%;
+  }
+  & .peopleContent article:has(.notice24) {
+    padding: 0;
+    margin: 0 0 16px;
+  }
+  & .peopleContent article:has(.notice24) > button {
+    margin: 12px 8px 0 0;
+  }
+  & .peopleContent article:has(.notice24) > button:last-child {
+    color: var(--muted);
+  }
+  & .sheetBody24 label.rateField {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+}
+
+.app.workspace.minimal.nextUI > main > article {
+  & .botWorkspace .people17.inlineEditor .peopleIndex > button {
+    font-size: 14px;
+    min-height: 48px;
+  }
+  & .botWorkspace .ranking .settingRow > input[type="checkbox"] {
+    margin-left: auto;
+  }
+  & .botWorkspace .peopleContent .notice24 {
+    margin: 0;
+    min-height: 50px;
+  }
+}
+
+.app.workspace.minimal.nextUI > main > article .botWorkspace .music {
+  & .playerRow .transport {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    min-width: 0;
+  }
+  & .transport button[aria-pressed="true"] {
+    color: var(--brand24);
+    background: var(--field);
+  }
+  & .taskPanel .sheetBody24 .upNext {
+    margin: 0;
+  }
+  & .taskPanel .sheetBody24 .queueTrack {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  & .taskPanel .sheetBody24 .queueTrack button {
+    flex: none;
+  }
+  & .taskPanel .songSearch input {
+    min-width: 145px;
+    flex: 1;
+  }
+}
+
+.app.workspace.minimal.nextUI > main > article .botWorkspace {
+  & .ranking label.ratingSwitch24 {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    font-size: 15px;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  & .music .playerRow .playControls24 {
+    grid-area: 3/1/4/-1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  & .music .playerRow .playControls24 .volumeSlider {
+    flex: 1 1 152px;
+    max-width: 225px;
+  }
+  & .people17.inlineEditor > footer > div {
+    display: flex;
+    flex-flow: row wrap;
+    flex: none;
+    align-items: center;
+    gap: 10px;
+    width: max-content;
+    max-width: 100%;
+    margin-left: auto;
+  }
+  & .studio15 .preview15:not(.light15) .message15 {
+    --text: white;
+    --muted: #c2c5cf;
+    color: white;
+  }
+  & .studio15 .preview15:not(.light15) .message15 .who15 strong {
+    color: white;
+  }
+  & .studio15 .preview15.light15 .message15 {
+    --text: #16161a;
+    --muted: #565963;
+  }
+}
+.app.workspace.minimal.nextUI[data-palette="light"]:has(.serverRail)
+  > .workspaceTop
+  button.findButton {
+  background: #e2e4ef;
+  color: #303348;
+}
+
+.app.workspace.minimal.nextUI > main > article {
+  & .detail24 dialog.sheet24 > footer button,
+  & .noticeDialog24 .actions button {
+    width: min(194px, 46%);
+    min-height: 46px;
+  }
+  & .detail24 dialog.sheet24 > footer .dismiss24 {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--line);
+  }
+  & .detail24 dialog.sheet24 > header strong {
+    font-size: 21px;
+  }
+  & .botWorkspace .peopleContent .noticeDialog24 {
+    width: min(540px, 92vw);
+    height: min(590px, 90vh);
+    padding: 24px 27px;
+    overflow: auto;
+    align-content: start;
+  }
+  & .botWorkspace .peopleContent .noticeDialog24[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  & .botWorkspace .peopleContent .noticeDialog24 .actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto;
+  }
+  & .noticeDialog24 textarea {
+    flex: 1;
+    min-height: 100px;
+  }
+  & .botWorkspace .people17.inlineEditor .peopleIndex > button {
+    min-height: 58px;
+  }
+  & .botWorkspace .quick24 > div {
+    padding: 29px 26px 15px;
+    & h3 {
+      margin-bottom: 12px;
+    }
+    &:first-child h3 {
+      margin-bottom: 19px;
+    }
+    & button {
+      min-height: 58px;
+      margin-block: 0;
+    }
+  }
+}
+
+.app.workspace.minimal.nextUI > main > article .botWorkspace {
+  & .auditCategories .detail24 > button.open24 {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) 64px minmax(0, 1fr) 18px;
+    min-height: 50px;
+  }
+  & .auditCategories .detail24 .sheetBody24 button {
+    display: flex;
+    justify-content: center;
+  }
+  & .checkResults .rowValue24 {
+    max-width: 52%;
+  }
+  & .checks24 .settingRow {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+  }
+  & .checkActions[data-check="0"] fieldset {
+    display: none;
+  }
+}
+
+.app.workspace.minimal.nextUI > main > article {
+  & .copyLayout24 {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(274px, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  & .copyLayout24 > .quick24 {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  & .copyLayout24 .backups {
+    min-width: 0;
+    margin: 0;
+    width: 100%;
+  }
+  & .copyLayout24 .backups .backupTools {
+    width: 100%;
+    display: block;
+    max-height: none;
+    overflow: visible;
+  }
+  & .copyLayout24 .backups .archiveHeading,
+  & .copyLayout24 .backups .archiveFields {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  & .backups .detail24 button {
+    margin: 0;
+  }
+  & .backups .detail24 > button.open24 {
+    width: 100%;
+  }
+  & .backups .backupActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  & .backups .backupActions button {
+    min-width: 0;
+    margin: 0;
+  }
+  & .backups .backupOverview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(116px, 1fr));
+  }
+  & .journal12 .auditCategories .detail24 > button.open24 i {
+    width: 100%;
+  }
+}
+@media (max-width: 1120px) {
+  .app.workspace.minimal.nextUI > main > article .copyLayout24 {
+    grid-template-columns: minmax(0, 1fr);
+    & > .quick24 {
+      grid-row: auto;
+      grid-column: 1;
+    }
+  }
+}
+
+.app.workspace.minimal.nextUI > main > article .botWorkspace {
+  & .detail24 .sheetBody24 .xpLine {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  & .detail24 .sheetBody24 .xpLine :is(label, select, input) {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+  & .auditCategories .detail24 dialog.sheet24 > header button {
+    width: auto;
+    padding: 8px;
+  }
+  & .auditCategories .detail24 dialog.sheet24 > footer button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.app.workspace.minimal.nextUI
+  > main
+  > article
+  .botWorkspace
+  .studio15.inlineEditor {
+  &
+    .edit15:has(.detail24[data-current])
+    > div:not(:has(.detail24[data-current])),
+  &
+    .edit15
+    > div:has(> .detail24[data-current])
+    > :not(.detail24[data-current]) {
+    display: none;
+  }
+  &[data-expanded] > main > .edit15 {
+    display: none;
+  }
+  &[data-expanded] > main > .preview15 {
+    grid-column: 1/-1;
+    width: 100%;
+    max-width: none;
+  }
+  & .inlinePage24 {
+    padding: 4px;
+    display: grid;
+    min-width: 0;
+    gap: 14px;
+  }
+  & .inlinePage24 > button {
+    justify-self: start;
+  }
+  & .inlinePage24 textarea {
+    max-width: 100%;
+    width: 100%;
+  }
+  & .inlinePage24 > .back24 {
+    margin-bottom: 4px;
+  }
+}
+
+.app.workspace.minimal.nextUI > main > article dialog.profileEditor {
+  width: min(540px, 92vw);
+  height: min(590px, 90vh);
+  max-height: 90vh;
+  margin: auto;
+  overflow: auto;
+  inset: 0;
+  position: fixed;
+}
+
+.workspace.minimal.nextUI dialog.ask20 {
+  width: min(540px, 92vw);
+  height: min(590px, 90vh);
+  max-height: 90vh;
+  inset: 0;
+  margin: auto;
+  padding: 24px 27px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  color: var(--text);
+  overflow: auto;
+}
+.workspace.minimal.nextUI dialog.ask20[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.workspace.minimal.nextUI dialog.ask20 h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.workspace.minimal.nextUI dialog.ask20 .actions {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+}
+
+.workspace.nextUI #module-settings .profilePreview {
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+
+.app.workspace.minimal.nextUI > main > article .stats13 .item13 > .detail24 {
+  width: auto;
+  max-width: 100%;
+  border: 0;
+}
+.app.workspace.minimal.nextUI
+  > main
+  > article
+  .stats13
+  .item13
+  > .detail24
+  > .open24 {
+  min-height: 36px;
+  padding: 4px 0;
+}
+
+.formatPick24 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.formatPick24 .sheetBody24 button {
+  margin: 4px;
+  gap: 8px;
+}
+.alarmFields {
+  display: grid;
+  gap: 12px;
+}
+
+.workspace.nextUI dialog:is(.finder20, .projectCreation24) {
+  box-sizing: border-box;
+  width: min(540px, 94vw);
+  height: min(590px, 90vh);
+  max-height: 90vh;
+  overflow: auto;
+}
+.workspace.nextUI .finder20 h2 {
+  margin: 12px 16px;
+  font-size: 20px;
+}
+
+.app.workspace.minimal.nextUI > main > article {
+  & .launchpad {
+    position: relative;
+  }
+  & .launchpad > .detail24:has(> dialog > .botControls) {
+    height: 0;
+    border: none;
+  }
+  & .launchpad > .detail24:has(> dialog > .botControls) > button.open24 {
+    position: absolute;
+    inset: 134px auto auto 34px;
+    width: max-content;
+    height: 46px;
+    min-height: 0;
+    padding: 0 18px;
+    background: #f4f3ff;
+    color: #222139;
+    border-radius: 10px;
+    font-weight: 600;
+    z-index: 1;
+  }
+  & .launchpad > .detail24:has(> dialog > .botControls) > button.open24:hover {
+    background: #dedaff;
+  }
+  &
+    .launchpad
+    > .detail24:has(> dialog > .botControls)
+    > button.open24
+    svg:last-child {
+    display: none;
+  }
+  & .projectRow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  & .projectRow > .detail24 {
+    border: none;
+  }
+  & .detail24 > dialog.sheet24 > header strong {
+    padding: 0;
+    margin: 0;
+  }
+  & .detail24 > dialog.sheet24 > footer button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+.workspace.minimal.nextUI dialog.ask20 .actions button {
+  width: min(194px, 46%);
+  min-height: 46px;
+}
+.workspace.minimal.nextUI dialog.ask20 .closeAsk24 {
+  position: absolute;
+  right: 16px;
+  top: 9px;
+  font-size: 26px;
+  background: none;
+  border: 0;
+  color: var(--text);
+}
+.workspace.minimal.nextUI dialog.ask20 p {
+  padding: 12px 15px;
+  line-height: 1.55;
+  border-radius: 10px;
+  background: var(--card24);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.app.workspace.minimal.nextUI
+  > main
+  > article
+  .detail24
+  > dialog.sheet24
+  > footer
+  button,
+.workspace.minimal.nextUI dialog.ask20 .actions button {
+  padding-inline: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.app.workspace.minimal.nextUI dialog .buttonLabel24 {
+  width: 100%;
+  max-width: 182px;
+  display: block;
+  line-height: 22px;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.app.workspace.minimal.nextUI
+  > main
+  > article
+  .detail24
+  > dialog.sheet24
+  > footer {
+  padding-bottom: 21px;
+}
+.app.workspace.minimal.nextUI .music .channelStrip .sheet24 select {
+  width: 100%;
+  max-width: 100%;
+}
+
+@media (min-width: 1440px) {
+  .app.workspace.minimal.nextUI > main > article {
+    & .stats13 {
+      --tab-step: 141px;
+    }
+    & .music {
+      --tab-step: 150px;
+    }
+    & .journal12 {
+      --tab-step: 163px;
+    }
+    & .studio15 {
+      --tab-step: 160px;
+    }
+    & .diagnosticTabs {
+      --tab-step: 179px;
+    }
+    & .preferencesNav {
+      --tab-step: min(182px, 16.666%);
+    }
+    &
+      :is(
+        .botWorkspace .chapter > .modtabs,
+        .preferencesNav,
+        .botWorkspace .people17.inlineEditor .peopleIndex,
+        .commandEditor main > .modtabs,
+        .studio15 .composeNav,
+        .diagnosticTabs
+      ) {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: var(--tab-step, 134px);
+      grid-template-rows: auto;
+      gap: 0;
+      justify-content: start;
+      & > button {
+        width: fit-content;
+        max-width: 100%;
+        padding-inline: 1px;
+        white-space: normal;
+        text-align: left;
+        justify-content: flex-start;
+      }
+    }
+    & .preferencesNav > button:last-child {
+      justify-self: end;
+    }
+  }
+}
+.app.workspace.minimal.nextUI > main > article .botWorkspace .journal12 {
+  &
+    .detail24
+    > dialog.sheet24
+    > .sheetBody24:is(.categoryActions24, .clearCategory24) {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 0;
+  }
+  & :is(.categoryActions24, .clearCategory24) > p {
+    margin: 0;
+    padding: 13px 15px;
+    min-height: 51px;
+    line-height: 24px;
+    background: var(--field);
+    border-radius: 10px;
+  }
+  & :is(.categoryActions24, .clearCategory24) > p:first-child {
+    min-height: 30px;
+    background: none;
+    padding: 0;
+  }
+  & .categoryActions24 > button,
+  & .categoryActions24 > .detail24 > .open24 {
+    min-height: 51px;
+    width: 100%;
+    padding: 0 15px;
+    justify-content: flex-start;
+    text-align: left;
+  }
+  & .alarmIntro24 {
+    margin: 0;
+  }
+  & .alarmIntro24 + label.check {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 15px;
+    min-height: 51px;
+  }
+  & .alarmIntro24 + label.check input {
+    order: 1;
+  }
+  & .alarmFields label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 0 15px;
+    min-height: 51px;
+  }
+  & .alarmFields input[type="number"] {
+    width: 120px;
+  }
+}
+
+.app.workspace.minimal.nextUI > main > article {
+  & .detail24 > dialog.sheet24 > footer button > .buttonLabel24,
+  & .noticeDialog24 .actions button > .buttonLabel24 {
+    display: block;
+    width: 182px;
+    max-width: 100%;
+    margin: 0 auto;
+    text-align: center;
+    line-height: 22px;
+  }
+  & .commandEditor .detail24 > dialog.sheet24 > footer button {
+    flex: 0 0 min(194px, 46%);
+    padding-inline: 5px;
+  }
+  & .botWorkspace .peopleContent dialog.noticeDialog24[open] {
+    padding: 18px 27px 22px;
+    gap: 12px;
+  }
+  & .botWorkspace .peopleContent dialog.noticeDialog24 {
+    & > .heading24 {
+      padding: 0;
+      margin: 0;
+      height: 38px;
+      flex: none;
+    }
+    & > .heading24 strong {
+      font-size: 21px;
+    }
+    & > textarea {
+      margin-top: 7px;
+      min-height: 44px;
+      height: 44px;
+      max-height: 210px;
+      flex: none;
+      resize: vertical;
+      field-sizing: content;
+    }
+    & > select,
+    & > button[aria-expanded] {
+      min-height: 40px;
+      height: auto;
+      flex: none;
+      text-align: left;
+      justify-content: flex-start;
+      padding-inline: 15px;
+    }
+    & > .actions button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding-inline: 5px;
+    }
+    & > .noticeBanner24 {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 22px 28px;
+      background: linear-gradient(120deg, #252755, #635abb);
+      border-radius: 12px;
+      color: white;
+      min-height: 120px;
+      flex: none;
+    }
+    & > .noticeBanner24 svg {
+      flex: none;
+    }
+    & > .noticeBanner24 strong {
+      display: block;
+      max-height: 70px;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+      white-space: pre-line;
+    }
+    & > p {
+      margin: 0;
+      background: var(--field);
+      padding: 13px 15px;
+      border-radius: 10px;
+      overflow: auto;
+      min-height: 48px;
+    }
+  }
+  &
+    .detail24
+    > dialog.sheet24
+    > .sheetBody24:is(.targetOptions24, .exportStats24) {
+    padding-top: 0;
+    gap: 12px;
+  }
+  & :is(.targetOptions24, .exportStats24) > p {
+    margin: 0;
+    min-height: 32px;
+  }
+  & .targetOptions24 > button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 0 15px;
+    min-height: 51px;
+  }
+  & .targetOptions24 > button[aria-pressed="true"]:after {
+    content: "✓";
+    margin-left: auto;
+  }
+  & .alarmFields + .detail24 > .open24 {
+    padding-inline: 15px;
+  }
+  & .remote dialog footer button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: min(194px, 46%);
+    padding-inline: 5px;
+  }
+}
+
+.app.workspace.minimal.nextUI
+  > main
+  > article
+  .botWorkspace
+  .people17.inlineEditor
+  .peopleContent {
+  & article.noticeRows24 {
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  & .noticeRows24 > .detail24 > button.open24,
+  & .noticeRows24 > button.notice24 {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) minmax(0, 1fr) 18px;
+    gap: 12px;
+    min-height: 50px;
+    padding: 8px 2px;
+    align-items: center;
+    font-size: 15px;
+    line-height: 20px;
+    justify-items: start;
+    & > span {
+      margin: 0;
+      max-width: 100%;
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+  & .noticeRows24 > .detail24 > button.open24:hover,
+  & .noticeRows24 > button.notice24:hover {
+    background: var(--field);
+  }
+  & .noticeAdd24,
+  & .noticeManage24 {
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+  }
+  & .noticeAdd24 button,
+  & .noticeManage24 button {
+    font-size: 14px;
+    background: none;
+    border: none;
+    padding: 6px 4px;
+    min-height: 34px;
+    color: var(--muted);
+  }
+  & .noticeManage24 {
+    justify-content: end;
+  }
+  & .noticeManage24 button:hover {
+    color: var(--bad, #ed6262);
+  }
+  & .noticeAdd24 button:hover {
+    color: var(--brand24);
+  }
+  & fieldset:has(.noticeRows24) {
+    display: block;
+    position: relative;
+  }
+  & fieldset:has(.noticeRows24) > .noticeAdd24 {
+    position: relative;
+    margin-top: -36px;
+    width: fit-content;
+  }
+  & .noticeDialog24 > .heading24 {
+    padding: 0;
+  }
+  & dialog.noticeDialog24 > textarea {
+    flex: 0 0 auto;
+    min-height: 54px;
+  }
+}
+.app.workspace.minimal.nextUI > main > article .botWorkspace .journal12 {
+  & .auditCategories .categoryActions24 > button {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    justify-content: flex-start;
+    padding-inline: 15px;
+  }
+  & .sheetBody24 > .alarmFields {
+    display: grid;
+    gap: 4px;
+  }
+  & .sheetBody24 > .alarmFields > label {
+    margin: 0;
+    padding: 0 15px;
+    min-height: 51px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  & .sheetBody24 > .alarmFields > label input[type="number"] {
+    margin: 0;
+    min-height: 38px;
+    max-width: 120px;
+  }
+}
+
+.app.workspace.minimal.nextUI
+  > main
+  > article
+  .botWorkspace
+  .people17.inlineEditor:has(.noticeRows24) {
+  & > main {
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
+  & > footer {
+    margin-top: 0;
+    padding-top: 16px;
+  }
+  & .peopleContent {
+    padding-bottom: 10px;
+  }
+  & .peopleContent fieldset:has(> .noticeRows24) {
+    margin: 0;
+    padding: 0;
+  }
+  & .peopleContent .noticeRows24 {
+    margin: 0;
+    padding: 0;
+    gap: 0;
+    align-content: start;
+    border: none;
+  }
+  & .peopleContent .noticeRows24 > .detail24 {
+    margin: 0;
+    padding: 0;
+    min-height: 0;
+  }
+  & .peopleContent .noticeRows24 > .detail24 > button.open24,
+  & .peopleContent .noticeRows24 > button.notice24 {
+    margin: 0;
+    padding-block: 6px;
+    min-height: 50px;
+    height: auto;
+  }
+  & .noticeRows24 > .detail24 > button.open24 > span {
+    padding: 0;
+    margin: 0;
+  }
+  & .noticeRows24 .noticeDialog24 > .heading24 > strong {
+    padding: 0;
+    margin: 0;
+  }
+  & .noticeRows24 .noticeDialog24 > button[aria-expanded] {
+    margin: 0;
+    padding: 0 15px;
+  }
+}
+
+.app.workspace.minimal.nextUI
+  > main
+  > article
+  .botWorkspace
+  .people17.inlineEditor
+  > footer
+  > div {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  align-items: center;
+  justify-content: end;
+  gap: 10px;
+  & > button {
+    margin: 0;
+  }
+  @media (max-width: 700px) {
+    grid-template-columns: auto auto;
+    & > .primary {
+      min-width: 0;
+    }
+  }
+}
+
+.app.workspace.minimal.nextUI {
+  & button.primary,
+  & .inlineEditor > footer button:not(.back24),
+  & .saveDock button {
+    justify-content: center;
+    text-align: center;
+  }
+  &
+    select:not([multiple]):not([size]):not(
+      .choose24 select,
+      .guildSelect select
+    ) {
+    appearance: none;
+    padding-right: 36px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%239499a8' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-position: right 12px center;
+    background-repeat: no-repeat;
+  }
+  & > main > article .botWorkspace {
+    & .chapter .chapterBody .saveDock {
+      border: 0;
+      border-top: 1px solid var(--line);
+      border-radius: 0;
+      padding: 16px 0 0;
+      justify-content: flex-end;
+    }
+    & .saveDock button,
+    & .inlineEditor > footer button:not(.back24),
+    & .conditionRow > button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      margin: 0;
+      text-align: center;
+    }
+    & .applyPenalty {
+      margin-top: 16px;
+    }
+    & .rules11 .modgrid > .detail24 {
+      grid-column: 1/-1;
+    }
+    & .rules11 .modgrid > label {
+      grid-column: 1/-1;
+      margin: 0;
+      & > input:not([type="checkbox"]) {
+        width: 100%;
+        margin-bottom: 0;
+      }
+    }
+    & .peopleContent .grid17.conditionRow {
+      align-items: end;
+      margin-block: 12px;
+      & > label > :is(select, input) {
+        margin-bottom: 0;
+        height: 44px;
+      }
+      & > label {
+        margin: 0;
+        padding: 0;
+      }
+    }
+  }
+}
+
+.app.workspace.minimal.nextUI button[data-save] {
+  width: fit-content !important;
+  min-width: 0 !important;
+  max-width: 100%;
+  flex: 0 1 auto !important;
+  padding-inline: 14px !important;
+  justify-self: end;
+  & > .buttonLabel24 {
+    width: auto !important;
+  }
+}
+
+.app.workspace.minimal.nextUI {
+  & .entityPicker :is(.entityTag, .entityOption, .entityOption span),
+  & .audit,
+  & .sheetBody24 p,
+  & .inlineEditor output,
+  & .quick24 button {
+    overflow-wrap: anywhere;
+    min-width: 0;
+    max-width: 100%;
+  }
+  & .entityTag svg,
+  & .quick24 button svg {
+    flex: none;
+  }
+  & select:not([multiple]) {
+    text-overflow: ellipsis;
+    max-width: 100%;
+    min-width: 0;
+  }
+  & .loadState25 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    padding: 24px;
+    grid-column: 1/-1;
+    background: var(--card);
+    border-radius: 16px;
+  }
+  & .detail24 dialog.sheet24 > header strong {
+    max-height: 15vh;
+    overflow: auto;
+  }
+  & button:disabled {
+    cursor: not-allowed;
+  }
+  & .entityPicker .entityResults > small {
+    padding: 12px;
+    line-height: 1.5;
+  }
+  & :is(.saveDock, .inlineEditor > footer, .sheet24 > footer) button {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+.workspace .remoteHint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.workspace .remoteHint span {
+  flex: 1 1 270px;
+  overflow-wrap: anywhere;
+}

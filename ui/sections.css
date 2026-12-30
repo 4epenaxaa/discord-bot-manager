@@ -1,0 +1,250 @@
+.workspace.app .modulePage .chapterBody .modtabs {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 5px;
+  border: none;
+  border-radius: 15px;
+  background: var(--side);
+  margin: 0 0 18px;
+  position: static;
+}
+.workspace.app .modulePage .chapterBody .modtabs button {
+  font: inherit;
+  font-weight: 550;
+  font-size: 14px;
+  border: 0;
+  border-radius: 11px;
+  padding: 10px 15px;
+  background: none;
+  color: var(--muted);
+}
+.workspace.app .modulePage .chapterBody .modtabs button:is(:hover, [aria-pressed="true"]) {
+  background: var(--card);
+  color: var(--desk);
+  box-shadow: 0 2px 6px #0001;
+}
+.workspace.app .ranking.modulePage {
+  background: none;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+}
+
+.workspace .ranking label.rateField {
+  display: block;
+  margin: 0;
+  font-size: 14px;
+}
+.rateField span {
+  display: flex;
+  align-items: center;
+  margin-top: 6px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.rateField span:focus-within {
+  border-color: var(--desk);
+}
+.workspace .ranking .rateField input {
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+  border: none;
+  background: none;
+  padding: 11px 14px;
+}
+.rateField b {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 0 15px 0 0;
+}
+.levelBars {
+  margin: 18px 0;
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.levelBars div {
+  display: grid;
+  grid-template-columns: 48px 1fr minmax(75px, auto);
+  align-items: center;
+  gap: 10px;
+}
+.levelBars strong {
+  text-align: right;
+}
+.levelBars i,
+.levelBars b {
+  display: block;
+  height: 9px;
+  border-radius: 8px;
+  background: var(--bg);
+}
+.levelBars b {
+  background: var(--desk);
+}
+.workspace.app .studio15.inlineEditor {
+  height: auto;
+  overflow: visible;
+  background: none;
+  display: block;
+  border: none;
+  box-shadow: none;
+}
+.workspace.app .studio15.inlineEditor > header,
+.workspace.app .studio15.inlineEditor > footer {
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0 0 14px;
+  border: 0;
+}
+.workspace.app .studio15.inlineEditor > main {
+  display: grid;
+  gap: 18px;
+  overflow: visible;
+  align-items: start;
+  background: none;
+}
+.workspace.app .studio15.inlineEditor > main > section {
+  overflow: visible;
+  background: var(--card);
+  padding: 20px;
+  border-radius: 20px;
+  border: 0;
+}
+.workspace.app .studio15.inlineEditor > main > .preview15 {
+  position: sticky;
+  top: 0;
+  max-height: calc(100vh - 180px);
+  overflow: auto;
+}
+.workspace .studio15 .pair15 > label {
+  margin-top: 0;
+}
+.workspace .studio15 .composeText {
+  padding: 12px;
+  background: var(--bg);
+  border-radius: 15px;
+  margin-bottom: 14px;
+}
+.workspace .studio15 .format15 {
+  position: static;
+  gap: 3px;
+  margin: 0;
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--line);
+}
+.workspace .studio15 .format15 button {
+  display: grid;
+  place-items: center;
+  padding: 7px;
+  background: none;
+  border: 0;
+}
+.workspace .studio15 .format15 button:hover {
+  background: var(--card);
+  color: var(--desk);
+}
+.workspace .studio15 .format15 select {
+  padding: 6px;
+  margin: 2px;
+}
+.workspace .studio15 .composeText label {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+.workspace .studio15 .composeText span {
+  align-self: end;
+  order: 1;
+  font-size: 12px;
+}
+.workspace .studio15 #main15 {
+  margin: 8px 0;
+  padding: 4px;
+  min-height: 130px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  border: 0;
+  background: none;
+}
+.workspace .preview15 .tools15 strong {
+  margin-right: auto;
+  font-size: 18px;
+}
+.workspace .studio15 .message15 {
+  min-height: 100px;
+  padding: 18px;
+  margin: 18px 0;
+}
+.workspace.app .studio15.inlineEditor > footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+.workspace .studio15 footer output {
+  margin-right: auto;
+}
+.workspace .studio15 footer button.primary {
+  background: var(--desk);
+  color: var(--bg);
+  padding: 11px 20px;
+  border: none;
+  border-radius: 12px;
+}
+.workspace .studio15 details:not(.block15) {
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding: 14px 0 0;
+  border-radius: 0;
+}
+.workspace .studio15 summary {
+  color: var(--text);
+}
+.workspace .studio15 .edit15 [hidden] {
+  display: none;
+}
+@media (max-width: 850px) {
+  .workspace.app .studio15.inlineEditor > main {
+    grid-template-columns: 1fr;
+  }
+  .workspace.app .studio15.inlineEditor > main > .preview15 {
+    position: static;
+    max-height: none;
+  }
+}
+
+.workspace .studio15 > footer .tools15 {
+  margin: 0;
+}
+.workspace.app:has(.studio15.inlineEditor) > main {
+  padding-bottom: 0;
+}
+@media (max-height: 740px) {
+  .workspace.app .studio15.inlineEditor > main > section {
+    padding: 14px;
+  }
+  .workspace.app .studio15.inlineEditor > footer {
+    padding: 6px 0;
+  }
+  .workspace.app .studio15 .format15 button {
+    padding: 5px;
+  }
+  .workspace.app .studio15 #main15 {
+    min-height: 95px;
+  }
+  .workspace.app:has(.botWorkspace[data-view="studio"]) .pageSummary {
+    display: none;
+  }
+}

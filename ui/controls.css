@@ -1,0 +1,207 @@
+.workspace {
+  --radius: 14px;
+  --pad: 18px;
+  --control: 10px;
+  --surface: color-mix(in srgb, var(--card) 86%, var(--bg));
+  --stroke: color-mix(in srgb, var(--accent) 23%, var(--line));
+  --contrast: #141321;
+}
+.workspace :is(button, input, select, textarea) {
+  font-family: inherit;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.workspace :is(button, select, summary):not(:disabled) {
+  cursor: pointer;
+}
+.workspace :is(button, input, textarea, select, summary):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.workspace :is(button, fieldset):disabled {
+  cursor: default;
+  opacity: 0.63;
+}
+.workspace
+  :is(
+    section:not(.hero, .botPanel, .serverPages),
+    dialog,
+    .backups details,
+    .modbox,
+    .xpCard,
+    .grid17 article
+  ) {
+  border-radius: var(--radius);
+  border-color: var(--line);
+}
+.workspace
+  :is(.serverPages, .botPanel, .backups, .vps, dialog, .settings20, .themeTools)
+  :is(
+    select,
+    input:not(
+      [type="checkbox"],
+      [type="range"],
+      [type="color"],
+      [type="radio"]
+    ),
+    textarea
+  ) {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: var(--control) 12px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: inherit;
+}
+.workspace :is(input, textarea)::placeholder {
+  color: var(--muted);
+}
+.workspace input:is([type="checkbox"], [type="radio"], [type="range"]) {
+  accent-color: var(--accent);
+}
+.workspace
+  :is(.check, .check17, .settings20 label, .backups label)
+  input[type="checkbox"] {
+  appearance: none;
+  display: inline-block;
+  vertical-align: middle;
+  width: 38px;
+  min-width: 38px;
+  height: 22px;
+  border-radius: 20px;
+  position: relative;
+  background: color-mix(in srgb, var(--muted) 55%, var(--card));
+  border: 0;
+  padding: 0;
+  flex: none;
+  margin: 4px 8px 4px 0;
+}
+.workspace
+  :is(.check, .check17, .settings20 label, .backups label)
+  input[type="checkbox"]:before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px #0005;
+  transition: transform 0.16s;
+}
+.workspace
+  :is(.check, .check17, .settings20 label, .backups label)
+  input[type="checkbox"]:checked {
+  background: var(--accent);
+}
+.workspace
+  :is(.check, .check17, .settings20 label, .backups label)
+  input[type="checkbox"]:checked:before {
+  transform: translateX(16px);
+}
+.workspace :is(.primary, button.primary):not(.start20) {
+  background: var(--accent);
+  color: var(--contrast);
+}
+.workspace :is(.primary, button.primary):hover {
+  filter: brightness(1.09);
+}
+.workspace dialog {
+  background: var(--card);
+  border: 1px solid var(--stroke);
+  color: var(--text);
+  box-shadow: 0 24px 96px #0007;
+  max-height: 92vh;
+}
+.workspace dialog::backdrop {
+  background: #060611a8;
+  backdrop-filter: blur(5px);
+}
+.workspace .ask20 {
+  width: min(440px, 90vw);
+  padding: 26px;
+}
+.ask20 p {
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ask20 .actions {
+  justify-content: flex-end;
+}
+.ask20 button:first-child {
+  background: var(--bg);
+}
+.workspace
+  :is(.serverPages, .vps, .backups, .settings20, .themeTools, .botPanel)
+  button:not(
+    .primary,
+    .start20,
+    .editProfile,
+    .dashHeading,
+    .link,
+    [aria-pressed]
+  ) {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+}
+.workspace
+  :is(.serverPages, .vps, .backups, .settings20, .themeTools, .botPanel)
+  button:not(:disabled, .primary, .start20):hover {
+  border-color: var(--accent);
+  background: var(--tint);
+}
+.workspace .projectRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.workspace .projectRow .project {
+  flex: 1;
+  background: transparent;
+}
+.workspace .projectRow:hover {
+  background: var(--tint);
+  border-radius: 10px;
+}
+.workspace :is(.themes button, .example) {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 12px;
+}
+.workspace .themes [aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--tint);
+}
+.workspace [role="alert"]:not(:empty) {
+  border-radius: 7px;
+  background: color-mix(in srgb, #ff5c73 10%, var(--card));
+  padding: 12px 15px;
+  border-left: 3px solid #ff6d86;
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .workspace:not(.still)
+    :is(.pageHeading, .serverPages, .settings20, .backups, dialog[open]) {
+    animation: reveal20 0.16s ease-out;
+  }
+}
+@keyframes reveal20 {
+  from {
+    transform: translateY(4px);
+    opacity: 0.65;
+  }
+}
+.workspace.still *,
+.workspace.still *:before {
+  transition: none !important;
+  animation: none !important;
+}

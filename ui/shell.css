@@ -1,0 +1,261 @@
+.workspace.app {
+  --space: clamp(16px, 2vw, 32px);
+  font-size: var(--type, 15px);
+}
+.workspace .workspaceTop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  min-width: 0;
+  border-bottom: 1px solid var(--line);
+}
+.workspace .workspaceTop .rail {
+  flex-flow: row;
+  align-items: center;
+  padding: 0;
+  background: none;
+  min-width: 0;
+  gap: 0;
+  overflow: visible;
+}
+.workspace .workspaceTop .rail button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  color: var(--text);
+  background: transparent;
+  padding: 6px;
+  max-width: 100%;
+  flex-shrink: 1;
+}
+.workspace .workspaceTop .rail button:hover,
+.workspace .workspaceTop .rail button:focus-visible {
+  background: var(--tint);
+}
+.workspace .workspaceTop .rail button > span {
+  display: block;
+  max-width: 16vw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.workspace .workspaceTop .rail button > span:first-child,
+.workspace .workspaceTop .rail .projectAvatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  color: var(--ink);
+  background: var(--tint);
+  border-radius: 9px;
+  object-fit: cover;
+}
+.workspace .workspaceTop .rail button svg {
+  flex: none;
+}
+.workspace .workspaceTop .projectList {
+  inset: 56px auto auto calc(var(--navWidth) + var(--space));
+  margin: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 10px 40px #0004;
+  padding: 8px;
+  max-height: 70vh;
+  width: 280px;
+  color: var(--text);
+}
+.workspace .workspaceTop .projectList:popover-open {
+  display: grid;
+  gap: 5px;
+}
+.workspace .workspaceTop .projectList button[aria-pressed="true"] {
+  background: var(--tint);
+}
+.workspace .workspaceTop .projectList .healthDot {
+  position: static;
+  margin-left: auto;
+}
+.workspace .workspaceTop .projectList button:last-child {
+  padding: 12px;
+  color: var(--ink);
+  border-top: 1px solid var(--line);
+}
+.workspace .guildSelect {
+  margin: 0;
+  padding-left: 14px;
+  gap: 6px;
+}
+.workspace .guildSelect select,
+.workspace .guildSelect button {
+  background: none;
+  border: none;
+  padding: 6px;
+  max-width: min(100% - 25px, 330px);
+  color: var(--text);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.workspace .guildSelect option {
+  background: var(--card);
+}
+.workspace .findButton {
+  font-size: 14px;
+  font-weight: 400;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--muted);
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--card);
+}
+.findButton kbd {
+  font-size: 12px;
+  border-left: 1px solid var(--line);
+  padding-left: 9px;
+}
+.workspace .finder20 {
+  padding: 12px;
+}
+.searchRow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 8px;
+  position: sticky;
+  top: -12px;
+  background: var(--card);
+  z-index: 1;
+}
+.searchRow input {
+  flex: 1;
+  min-width: 0;
+}
+.workspace .searchRow button {
+  width: auto;
+}
+.workspace .finder20 .result {
+  text-align: left;
+  padding: 10px 14px;
+}
+.workspace .finder20 .result small {
+  display: block;
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--muted);
+  margin: 4px 0 0;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.workspace .finder20 .result[aria-pressed="true"] {
+  background: var(--tint);
+}
+
+.workspace.app > main {
+  grid-area: 2/2;
+  min-width: 0;
+  padding: var(--space);
+  scrollbar-gutter: stable;
+  overflow: auto;
+}
+.workspace.app > main > article {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.workspace .pageHeading h1,
+.workspace > main > article > h1,
+.workspace .backups > h2:first-child {
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 660;
+  letter-spacing: -0.7px;
+  padding: 0;
+  margin: 0 0 18px;
+  background: none;
+  border: 0;
+}
+.workspace .pageHeading h1 {
+  margin: 4px 10px 5px 0;
+}
+.workspace .pageHeading .pageSummary {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  color: var(--muted);
+}
+.workspace .pagePath {
+  font-size: 13px;
+  margin: 0 0 4px;
+}
+
+.workspace .dashHeading h2 {
+  font-size: 17px;
+}
+.workspace #sessionLog {
+  padding: 12px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.workspace #sessionLog summary {
+  cursor: pointer;
+  color: var(--ink);
+}
+.workspace .inlineEditor {
+  height: max(450px, calc(100dvh - 224px));
+}
+.workspace .modulePage {
+  padding: 20px;
+}
+.workspace .hero {
+  margin: 9vh auto;
+  max-width: 540px;
+  padding: 32px;
+  background: var(--card);
+}
+.workspace .hero .art {
+  display: none;
+}
+@container (max-width:765px) {
+  .workspace .modulePage {
+    padding: 14px;
+  }
+}
+@media (max-width: 1040px) {
+  .workspace .findButton kbd {
+    display: none;
+  }
+  .workspace .findButton span {
+    display: none;
+  }
+  .workspace .workspaceTop {
+    gap: 6px;
+  }
+  .workspace .guildSelect {
+    padding-left: 6px;
+  }
+  .workspace .workspaceTop .rail button > span {
+    max-width: 19vw;
+  }
+}
+.workspace .fields25 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 10px 14px;
+  align-items: start;
+}
+.workspace .fields25 :is(.entityPicker, label) {
+  margin: 0;
+}
+.workspace .commandPage.modulePage {
+  padding: var(--pad);
+}
