@@ -13,17 +13,31 @@ buildSync({
 const {
   name,
   version,
+  license,
   dependencies,
   optionalDependencies,
 } = require("../package.json");
 writeFileSync(
   join(out, "package.json"),
   JSON.stringify(
-    { name, version, private: true, dependencies, optionalDependencies },
+    {
+      name,
+      version,
+      license,
+      private: true,
+      dependencies,
+      optionalDependencies,
+    },
     null,
     2,
   ),
 );
 copyFileSync("package-lock.json", join(out, "package-lock.json"));
+for (const file of [
+  "LICENSE",
+  "THIRD_PARTY_NOTICES.md",
+  "THIRD_PARTY_LICENSES.txt",
+])
+  copyFileSync(file, join(out, file));
 for (const file of ["dbm@.service", "README.md", "deploy.cjs", "control.cjs"])
   copyFileSync(join("server", file), join(out, file));

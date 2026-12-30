@@ -361,6 +361,13 @@ async function deploy(data) {
     try {
       for (const file of ["manager.cjs", "package.json", "package-lock.json"])
         write(join(release, file), data.files[file], 0o644);
+      for (const file of [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+        "THIRD_PARTY_LICENSES.txt",
+      ])
+        if (typeof data.files[file] === "string")
+          write(join(release, file), data.files[file], 0o644);
       const env = {
         PATH: runtime + ":/usr/bin:/bin",
         HOME: "/root",

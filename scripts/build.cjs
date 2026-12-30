@@ -54,6 +54,9 @@ require("./server.cjs");
 require("node:fs").mkdirSync("dist/server-bundle", { recursive: true });
 for (const f of [
   "manager.cjs",
+  "LICENSE",
+  "THIRD_PARTY_NOTICES.md",
+  "THIRD_PARTY_LICENSES.txt",
   "package.json",
   "package-lock.json",
   "control.cjs",

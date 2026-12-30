@@ -69,10 +69,23 @@ for (const moduleName of [
     join("node_modules", moduleName),
     join(dest, "node_modules", moduleName),
   );
-const { name, version, main, productName } = require("../package.json");
+const {
+  name,
+  version,
+  main,
+  productName,
+  license,
+} = require("../package.json");
+// Electron owns the LICENSE file in the application root.
+for (const file of [
+  "LICENSE",
+  "THIRD_PARTY_NOTICES.md",
+  "THIRD_PARTY_LICENSES.txt",
+])
+  copyFileSync(file, join(dest, file));
 writeFileSync(
   join(dest, "package.json"),
-  JSON.stringify({ name, version, main, productName }),
+  JSON.stringify({ name, version, main, productName, license }),
 );
 
 const helper = require("../dist/desktop/youtubeAudio.js");

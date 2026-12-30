@@ -140,6 +140,9 @@ export async function deploy(
   if (action === "install" || action === "update") {
     for (const file of [
       "manager.cjs",
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.md",
+      "THIRD_PARTY_LICENSES.txt",
       "package.json",
       "package-lock.json",
       "control.cjs",

@@ -135,6 +135,9 @@ function ubuntu() {
         "package.json": JSON.stringify({ version: current + 1 }),
         "package-lock.json": "{}",
         "manager.cjs": "test",
+        LICENSE: "GPL-3.0-only",
+        "THIRD_PARTY_LICENSES.txt": "notices",
+        "THIRD_PARTY_NOTICES.md": "sources",
         "control.cjs": "test",
       },
       ...extra,
@@ -152,6 +155,13 @@ function ubuntu() {
 test("Установка включает автозапуск, повторная установка не затирает проект", async () => {
   const { files, commands, request } = ubuntu();
   assert.equal((await request("install")).discord, true);
+  for (const [file, text] of Object.entries({
+    LICENSE: "GPL-3.0-only",
+    "THIRD_PARTY_LICENSES.txt": "notices",
+    "THIRD_PARTY_NOTICES.md": "sources",
+  })) {
+    assert.equal(files.get("/opt/dbm-main/release-1/" + file).toString(), text);
+  }
   assert.ok(
     commands.some((c) => c[1] === "enable" && c[2] === "dbm@main.service"),
   );
