@@ -6,7 +6,7 @@ import type { History } from "./history";
 import { gates, outcome, publicResponse } from "./interaction";
 import { config } from "./access";
 import { evaluate } from "./evaluate";
-import { effective } from "../shared/access";
+import { commandLabel, effective } from "../shared/access";
 import { custom } from "./studioModules";
 import type { Target } from "../shared/studio";
 const reasons: Record<string, Target> = {
@@ -139,7 +139,7 @@ export function installGate(
           reason,
           i.member,
           {
-            command: "/" + id,
+            command: commandLabel(id),
             cooldown: String(result?.wait || 1),
             required_level: String(r.level ?? 0),
             required_role: (r.roles ?? [])
@@ -213,7 +213,7 @@ export function installGate(
           ch.id,
           problem,
           i.member,
-          { command: "/" + id },
+          { command: commandLabel(id) },
         );
         if (response) await i.editReply(response).catch(() => {});
       }
@@ -232,7 +232,7 @@ function customError(i: Interaction, s: ReturnType<History["scope"]>) {
   const msg = "Не удалось выполнить команду.";
   return i.inCachedGuild()
     ? (custom(i.guild, s, "denyError", i.channelId ?? "", msg, i.member, {
-        command: "/" + commandId(i),
+        command: commandLabel(commandId(i)),
       }) ?? { content: msg })
     : { content: msg };
 }

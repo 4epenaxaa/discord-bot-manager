@@ -171,7 +171,7 @@ export function Moderation({
                 <input
                   type="checkbox"
                   aria-label="Включить команды модерации"
-                  title="Команды /mod и /userinfo"
+                  title="Команды модерации и /userinfo"
                   checked={p.enabled}
                   onChange={(e) => change({ enabled: e.target.checked })}
                 />
@@ -485,7 +485,7 @@ export function Moderation({
             <p>
               Ограничения дополняют права Discord. Пустой список оставляет
               штатные права. Администраторы и владелец приложения сохраняют
-              доступ. Управление защитой относится к /mod raid.
+              доступ. Управление защитой относится к /raid.
             </p>
             {(Object.keys(rights) as Right[]).map((k) => (
               <Choices

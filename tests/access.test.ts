@@ -315,9 +315,9 @@ test("Gate blocks duplicate delivery, enforces confirmation and never logs optio
           isChatInputCommand: () => true,
           channel,
           channelId: chan,
-          commandName: "mod",
+          commandName: "clear",
           options: {
-            getSubcommand: () => "clear",
+            getSubcommand: () => null,
             data: [{ name: "reason", value }],
           },
           reply: async () => {},

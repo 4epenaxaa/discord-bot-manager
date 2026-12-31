@@ -20,8 +20,17 @@ export const shortcuts = {
     "voiceunmute",
     "timeout",
     "untimeout",
+    "unwarn",
+    "clearwarns",
+    "warnings",
+    "history",
+    "unban",
+    "slowmode",
+    "lock",
+    "unlock",
+    "raid",
   ],
-  music: ["play", "skip", "stop", "queue", "volume"],
+  music: ["play", "queue"],
 };
 export function shortcutGroup(name: string) {
   if (shortcuts.mod.includes(name)) return "mod";
@@ -38,17 +47,28 @@ export async function syncShortcuts(
 ) {
   const group = schema.name as keyof typeof shortcuts;
   const list = Array.from(existing);
+  const marker = group === "mod" ? " · DBM · Модерация" : " · DBM /music";
+  const conflicts: string[] = [];
   for (const opt of schema.toJSON().options ?? []) {
     if (opt.type !== T.Subcommand || !shortcuts[group].includes(opt.name))
       continue;
     const name = opt.name;
-    const description = opt.description + " · DBM /" + group;
+    const description = opt.description + marker;
     const cmd = list.find((c) => c.type === 1 && c.name === name);
-    if (cmd && !cmd.description.endsWith(" · DBM /" + group)) continue;
+    if (
+      cmd &&
+      !cmd.description.endsWith(marker) &&
+      !cmd.description.endsWith(" · DBM /" + group)
+    ) {
+      if (enabled && group === "mod") conflicts.push("/" + name);
+      continue;
+    }
     if (!enabled) {
       if (cmd) await cmd.delete();
     } else if (cmd) {
       await syncOptions(cmd, opt.options);
+      if (group === "mod" && cmd.description !== description)
+        await cmd.edit({ description });
     } else {
       await manager.create({
         name,
@@ -60,4 +80,6 @@ export async function syncShortcuts(
       });
     }
   }
+  if (conflicts.length)
+    throw Error("Имя команды занято: " + conflicts.join(", "));
 }

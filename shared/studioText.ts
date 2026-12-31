@@ -170,7 +170,7 @@ export function example(
     xp: "7800",
     voice_time: "4 ч 18 мин",
     content: "Пример текста события",
-    command: "/music play",
+    command: "/play",
     cooldown: "15",
     required_level: "3",
     required_role: "DJ",

@@ -94,7 +94,7 @@ test("music panel renders ten controls, metadata and valid subcommands", (t) => 
   assert.match(view.embeds[0].toJSON().image!.url, /abcdefghijk/);
   assert.equal(
     new Set(musicCommand.toJSON().options?.map((x) => x.name)).size,
-    20,
+    3,
   );
 });
 test("library: private and shared selectors, no empty menus", () => {

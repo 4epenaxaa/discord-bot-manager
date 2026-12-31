@@ -450,9 +450,9 @@ export class Bots {
             this.credentials.history.scope(key, client.user.id, cmd.guild),
             cmd.policy,
           ).catch((e) => {
-            if (e.message?.startsWith("Имя /mod")) throw e;
+            if (e.message?.startsWith("Имя команды занято")) throw e;
             throw Error(
-              "Ошибка настройки /mod. Проверьте доступ к командам Discord.",
+              "Ошибка настройки модерации. Проверьте доступ к командам Discord.",
             );
           });
           log("Настройки модерации сохранены");

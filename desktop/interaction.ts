@@ -30,6 +30,7 @@ export function listen(client: Client, group: string, fn: Handler) {
   client.on(Events.InteractionCreate, (i) => {
     let key = "";
     if (i.isChatInputCommand()) {
+      if (i.commandName === "mod") return;
       const n = shortcutGroup(i.commandName) ?? i.commandName;
       key = ["banner", "level", "xp", "rank", "top"].includes(n)
         ? "rank"

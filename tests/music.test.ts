@@ -63,7 +63,7 @@ test("Громкость, DJ, очередь и плейлисты изолир�
   assert.throws(() => room.act({ action: "volume", value: 101 }));
   assert.throws(() => room.act({ action: "save", name: "list", channel: "c" }));
   assert.throws(() => room.act({ action: "skip" }));
-  assert.equal(musicCommand.toJSON().options?.length, 20);
+  assert.equal(musicCommand.toJSON().options?.length, 3);
   room.close();
   db.close();
 });

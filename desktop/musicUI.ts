@@ -27,7 +27,7 @@ import {
   queueTime,
   type MusicStatus,
 } from "../shared/music";
-import { maxAudioBytes } from "./audio";
+
 import type { Room } from "./music";
 type Event =
   | ChatInputCommandInteraction<"cached">
@@ -89,7 +89,7 @@ export function playerView(s: MusicStatus) {
           ]
             .filter(Boolean)
             .join("\n")
-        : "Добавьте трек через /music play",
+        : "Добавьте трек через /play",
     );
   if (art)
     embed.setImage(art).setURL("https://www.youtube.com/watch?v=" + t!.id);
@@ -235,6 +235,22 @@ export class MusicUI {
             !e.customId.startsWith("dbmusic:")
       )
         return;
+      if (
+        e.isChatInputCommand() &&
+        e.commandName === "music" &&
+        !["panel", "library", "history"].includes(
+          e.options.getSubcommand(false) ?? "",
+        )
+      ) {
+        await e
+          .reply({
+            content:
+              "Команда устарела. Используйте /play, /queue или /music panel.",
+            flags: 64,
+          })
+          .catch(() => {});
+        return;
+      }
       await this.handle(e as Event).catch(() => {
         outcome(e, "Ошибка ответа");
         this.log("Не удалось ответить на управление музыкой.");
@@ -391,40 +407,6 @@ export class MusicUI {
       }
       if (!dj && !["queue", "page"].includes(action))
         throw Error("Нужна роль DJ.");
-      if (action === "search" && slash) {
-        await slash.deferReply({ flags: 64 });
-        const items = await room.browse(slash.options.getString("query", true));
-        const menu = new StringSelectMenuBuilder()
-          .setCustomId("dbmusic:choose")
-          .setPlaceholder("Выберите трек")
-          .addOptions(
-            items.map((t, i) => ({
-              label: (i + 1 + ". " + t.title).slice(0, 100),
-              value: t.id!,
-              description: (
-                t.author +
-                " · " +
-                (t.duration ? clock(t.duration) : "—")
-              ).slice(0, 100),
-            })),
-          );
-        await slash.editReply({
-          components: [
-            new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(menu),
-          ],
-          embeds: items.map((t, i) =>
-            new EmbedBuilder()
-              .setTitle(i + 1 + ". " + escapeMarkdown(t.title))
-              .setDescription(
-                escapeMarkdown(t.author || "YouTube") +
-                  " · " +
-                  (t.duration ? clock(t.duration) : "—"),
-              )
-              .setThumbnail(cover(t.id)!),
-          ),
-        });
-        return;
-      }
       if (action === "queue" || action === "page") {
         const entries = status.entries ?? [],
           count = Math.max(1, Math.ceil(entries.length / 8)),
@@ -470,20 +452,6 @@ export class MusicUI {
           { action: "play", url: "https://youtu.be/" + e.values[0], channel },
           owner,
         );
-      else if (action === "file" && slash) {
-        const file = slash.options.getAttachment("audio", true);
-        if (file.size > maxAudioBytes) throw Error("Максимум 32 МБ.");
-        room.act({ action: "play", url: file.url, channel }, owner);
-      } else if (action === "edit" && slash)
-        room.act({
-          action,
-          op: slash.options.getString("mode", true) as
-            | "move"
-            | "delete"
-            | "clear",
-          index: (slash.options.getInteger("number") ?? 0) - 1,
-          to: (slash.options.getInteger("to") ?? 0) - 1,
-        });
       else if (action === "play" && slash)
         room.act(
           {
@@ -518,13 +486,6 @@ export class MusicUI {
           },
           owner,
         );
-      else if (action === "playlist" && slash)
-        room.act(
-          { action, channel, name: slash.options.getString("name", true) },
-          owner,
-        );
-      else if ((action === "volume" || action === "seek") && slash)
-        room.act({ action, value: slash.options.getInteger("value", true) });
       else if (action === "up" || action === "down")
         room.act({
           action: "volume",

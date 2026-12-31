@@ -153,7 +153,7 @@ export const inviteOptions = [
   [1048576, "Подключаться к голосовому каналу"],
   [2097152, "Говорить в голосовом канале"],
   [65536, "Читать историю сообщений"],
-  [8192, "Управлять сообщениями (для /mod clear)"],
+  [8192, "Управлять сообщениями (для /clear)"],
 ] as const;
 const allowed = inviteOptions.reduce<number>((mask, [bit]) => mask | bit, 0);
 export function invite(id: string, permissions: number) {

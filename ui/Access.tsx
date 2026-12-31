@@ -1,3 +1,4 @@
+import { commandLabel } from "../shared/access";
 import { inform } from "./ask";
 import { useView, views } from "./next/views";
 import { SlidersHorizontal } from "lucide-react";
@@ -143,7 +144,7 @@ export function Access({
   }
   const visible = items.filter(
     (x) =>
-      (x.id + " " + x.label + " " + category(x.id))
+      (commandLabel(x.id) + " " + x.label + " " + category(x.id))
         .toLowerCase()
         .includes(q.toLowerCase()) &&
       (!filter ||
@@ -214,7 +215,7 @@ export function Access({
                       chooseCommand(x.id);
                     }}
                   >
-                    /{x.id}
+                    {commandLabel(x.id)}
                   </button>
                 ))}
               </Detail>
@@ -248,8 +249,8 @@ export function Access({
                         aria-pressed={id === x.id}
                         onClick={() => chooseCommand(x.id)}
                       >
-                        {effective(c, x.id).enabled === false ? "○" : "●"} /
-                        {x.id}
+                        {effective(c, x.id).enabled === false ? "○" : "●"}{" "}
+                        {commandLabel(x.id)}
                       </button>
                     ))}
                   </>
@@ -310,7 +311,7 @@ export function Access({
                   ? "Общие настройки"
                   : id.startsWith("@")
                     ? id.slice(1)
-                    : "/" + id}
+                    : commandLabel(id)}
               </h2>
               <p>{items.find((x) => x.id === id)?.label}</p>
 
@@ -499,7 +500,7 @@ export function Access({
                     <option value="">Копировать из команды</option>
                     {items.map((x) => (
                       <option key={x.id} value={x.id}>
-                        /{x.id}
+                        {commandLabel(x.id)}
                       </option>
                     ))}
                   </select>
@@ -781,7 +782,14 @@ export function Access({
                           {a.map((x, j) => (
                             <React.Fragment key={x.name}>
                               {j ? ", " : ""}
-                              {i ? <Entity id={x.name} /> : x.name} ({x.n})
+                              {i ? (
+                                <Entity id={x.name} />
+                              ) : x.name.startsWith("mod ") ? (
+                                commandLabel(x.name)
+                              ) : (
+                                x.name
+                              )}{" "}
+                              ({x.n})
                             </React.Fragment>
                           ))}
                         </p>
@@ -795,8 +803,13 @@ export function Access({
                     )}
                     {page.report.rows.map((x, i) => (
                       <p key={i}>
-                        {new Date(x.at).toLocaleString()} · <b>{x.cmd}</b> ·{" "}
-                        {labels[x.result]} · {x.ms} мс
+                        {new Date(x.at).toLocaleString()} ·{" "}
+                        <b>
+                          {x.cmd.startsWith("mod ")
+                            ? commandLabel(x.cmd)
+                            : x.cmd}
+                        </b>{" "}
+                        · {labels[x.result]} · {x.ms} мс
                         <br />
                         Участник <Entity id={x.user} /> · канал{" "}
                         <Entity id={x.channel} />

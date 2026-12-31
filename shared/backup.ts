@@ -23,7 +23,7 @@ export const kinds: Record<Kind, string> = {
   upgrade: "Перед обновлением",
   import: "Импорт",
 };
-export const version = "1.0.1";
+export const version = "1.0.2";
 export type Meta = {
   id: string;
   title: string;

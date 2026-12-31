@@ -1,4 +1,4 @@
-# Личный VPS · Discord Bot Manager 1.0.1
+# Личный VPS · Discord Bot Manager 1.0.2
 
 Код Discord Bot Manager распространяется по GNU GPL версии 3 (`GPL-3.0-only`). [Лицензия](https://github.com/4epenaxaa/discord-bot-manager/blob/main/LICENSE) · [Сторонние компоненты](https://github.com/4epenaxaa/discord-bot-manager/blob/main/THIRD_PARTY_NOTICES.md)
 

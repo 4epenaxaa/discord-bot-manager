@@ -6,7 +6,7 @@ import {
   voiceMute,
 } from "./mutes";
 import { onCommandGuild } from "./commandGuild";
-import { syncOptions } from "./syncOptions";
+
 import { listen, outcome } from "./interaction";
 import {
   syncInfo,
@@ -101,7 +101,7 @@ for (const [name, [label]] of Object.entries(actions)) {
       sub.addStringOption((o) =>
         o
           .setName("номер")
-          .setDescription("Номер из /mod warnings")
+          .setDescription("Номер из /warnings")
           .setRequired(true),
       );
     if (name === "mute" || name === "timeout" || name === "ban")
@@ -131,15 +131,6 @@ for (const [name, [label]] of Object.entries(actions)) {
 export async function syncCommand(guild: Guild, enabled: boolean) {
   const commands = await guild.commands.fetch();
   const existing = commands.find((c) => c.type === 1 && c.name === "mod");
-  if (existing && existing.description !== description)
-    throw Error(
-      "Имя /mod занято другой командой. Она оставлена без изменений.",
-    );
-  if (enabled && !existing) await guild.commands.create(definition);
-  if (!enabled && existing) await existing.delete();
-
-  if (enabled && existing)
-    await syncOptions(existing, definition.toJSON().options);
   await syncShortcuts(
     guild.commands,
     commands.values(),
@@ -147,6 +138,8 @@ export async function syncCommand(guild: Guild, enabled: boolean) {
     enabled,
     (n) => actions[n as keyof typeof actions][1],
   );
+  // Retire only our legacy group after the standalone commands are ready.
+  if (existing?.description === description) await existing.delete();
 }
 export async function configure(guild: Guild, scope: Scope, next: Policy) {
   if (
@@ -252,10 +245,7 @@ export async function applyCommand(
   };
   const policy = scope.policy();
   if (!policy.enabled) return reject("Модерация выключена.");
-  const action =
-    shortcutGroup(i.commandName) === "mod"
-      ? i.commandName
-      : i.options.getSubcommand();
+  const action = i.commandName;
   if (!Object.hasOwn(actions, action)) return "Неизвестная команда.";
   const permission = actions[action as keyof typeof actions][1];
   if (!allowed(policy, rightFor(action), i.member))
@@ -486,7 +476,7 @@ export function attachModeration(
     if (
       !i.isChatInputCommand() ||
       !i.inCachedGuild() ||
-      (i.commandName !== "mod" && shortcutGroup(i.commandName) !== "mod")
+      shortcutGroup(i.commandName) !== "mod"
     )
       return;
     try {
@@ -502,7 +492,7 @@ export function attachModeration(
       await i.editReply({ content: reply, allowedMentions: { parse: [] } });
     } catch {
       outcome(i, "Ошибка ответа");
-      log("Не удалось ответить на /mod");
+      log("Не удалось ответить на команду модерации");
     }
   });
   client.on(Events.ChannelCreate, (c) => {
@@ -539,10 +529,10 @@ export function attachModeration(
       )
         return;
       await Promise.all([syncCommand(guild, true), syncInfo(guild, true)]);
-      log("Команды /mod и /userinfo готовы · " + guild.name);
+      log("Команды модерации и /userinfo готовы · " + guild.name);
     },
     log,
-    "/mod и /userinfo",
+    "команды модерации и /userinfo",
   );
   const timer = setInterval(tick, 30000);
   timer.unref();

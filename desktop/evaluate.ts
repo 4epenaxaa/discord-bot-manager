@@ -101,7 +101,7 @@ export function evaluate(
     if (!localRecords.has(action))
       check(
         "bot",
-        "/mod " +
+        "/" +
           action +
           " · В Discord проверьте права бота «" +
           permissionNames.get(needed) +

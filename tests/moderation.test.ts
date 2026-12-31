@@ -44,9 +44,9 @@ test("Только разрешённые предупреждения, изол
   };
   const fake = {
     id: "0",
+    commandName: "warn",
     user: { id: "actor" },
     options: {
-      getSubcommand: () => "warn",
       getString: () => null,
       getUser: () => target,
       getInteger: () => null,
@@ -176,27 +176,30 @@ test("Обновление старой /mod и порядок обязател�
       ),
     );
   }
-  let edits = 0;
-  const command = {
+  const created: string[] = [];
+  let deletes = 0;
+  const legacy = {
+    type: 1,
+    name: "mod",
     description: definition.description,
-    options: [{ options: [{ name: "reason" }] }],
-    edit: async () => {
-      edits++;
+    delete: async () => {
+      deletes++;
+      assert.equal(created.length, 19);
     },
   };
+  const items = [legacy];
   const guild = {
     commands: {
-      fetch: async () => ({ find: () => command, values: () => [] }),
-      create: async () => {},
+      fetch: async () => items,
+      create: async (c: { name: string }) => created.push(c.name),
     },
   } as unknown as Guild;
   await syncCommand(guild, true);
-  assert.equal(edits, 1);
-  command.options = receivedOptions(
-    definition.toJSON().options,
-  ) as unknown as typeof command.options;
-  await syncCommand(guild, true);
-  assert.equal(edits, 1);
+  assert.deepEqual(created.sort(), options.map((o) => o.name).sort());
+  assert.equal(deletes, 1);
+  items.push({ ...legacy, name: "warn", description: "Другая команда" });
+  await assert.rejects(syncCommand(guild, true), /занято/);
+  assert.equal(deletes, 1);
 });
 
 test("Импорт аудита требует включения, не дублирует события и соблюдает срок хранения", async () => {
@@ -241,8 +244,8 @@ test("Очистка без причины сохраняет русский т�
   scope.configure({ enabled: true, auto: false, days: 7 });
   const permissions = { has: () => true };
   const input = {
+    commandName: "clear",
     options: {
-      getSubcommand: () => "clear",
       getString: () => null,
       getInteger: (name: string) => (name === "количество" ? 2 : null),
     },
@@ -497,7 +500,7 @@ test("Пороги вложений, ловушка, исключения и д�
 });
 test("Блокировка восстанавливает прежнее разрешение, повторное открытие безопасно", async (t) => {
   const { scope } = fixture(t);
-  let action = "lock";
+
   let send: boolean | null = true;
   const i = {
     id: "l",
@@ -505,7 +508,8 @@ test("Блокировка восстанавливает прежнее раз�
     guild: { id: "g" },
     memberPermissions: new PermissionsBitField(P.ManageRoles),
     appPermissions: new PermissionsBitField(P.ManageRoles),
-    options: { getSubcommand: () => action, getString: () => null },
+    commandName: "lock",
+    options: { getString: () => null },
     channel: {
       id: "c",
       setRateLimitPerUser: async () => {},
@@ -526,7 +530,7 @@ test("Блокировка восстанавливает прежнее раз�
     applyCommand(i as unknown as ChatInputCommandInteraction<"cached">, scope);
   await run();
   assert.equal(send, false);
-  action = "unlock";
+  i.commandName = "unlock";
   i.id = "u";
   await run();
   assert.equal(send, true);
@@ -754,7 +758,7 @@ test("Короткие команды наследуют идентификат�
   await syncCommand({ commands: manager } as unknown as Guild, true);
   assert.deepEqual(
     [...created.keys()].sort(),
-    ["mod", "music", ...shortcuts.mod, ...shortcuts.music].sort(),
+    ["music", ...shortcuts.mod, ...shortcuts.music].sort(),
   );
   assert.equal(created.get("play").options[0].name, "query");
   assert.equal(created.get("ban").defaultMemberPermissions, P.BanMembers);
@@ -857,4 +861,37 @@ test("Текстовая роль, голос и тайм-аут независ�
   permissions.remove(P.MuteMembers);
   assert.equal((await voiceMute(member, member, true, "test")).ok, false);
   assert.equal(voice.serverMute, false);
+});
+
+test("Обновление коротких команд сохраняет ID и не дублирует их при перезапуске", async () => {
+  const rows = new Map<string, any>();
+  let edits = 0;
+  const manager = {
+    fetch: async () => [...rows.values()],
+    create: async (c: any) => {
+      assert.ok(!rows.has(c.name));
+      rows.set(c.name, {
+        ...c,
+        type: 1,
+        options: receivedOptions(c.options),
+        delete: async () => rows.delete(c.name),
+        edit: async (p: object) => {
+          edits++;
+          Object.assign(rows.get(c.name), p);
+        },
+      });
+    },
+  };
+  const g = { commands: manager } as unknown as Guild;
+  await syncCommand(g, true);
+  const ban = rows.get("ban");
+  ban.description = "Заблокировать участника · DBM /mod";
+  await syncCommand(g, true);
+  await syncCommand(g, true);
+  assert.equal(rows.size, 19);
+  assert.equal(rows.get("ban"), ban);
+  assert.equal(edits, 1);
+  assert.ok(!ban.description.includes("/mod"));
+  await syncCommand(g, false);
+  assert.equal(rows.size, 0);
 });

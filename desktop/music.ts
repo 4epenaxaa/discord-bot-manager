@@ -354,9 +354,7 @@ export class Room {
         }
         await new Promise<void>((resolve) => setTimeout(resolve, 1000));
       }
-      return (
-        this.note || "Запуск не подтверждён. Проверьте командой /music queue."
-      );
+      return this.note || "Запуск не подтверждён. Проверьте командой /queue.";
     };
   }
   private heard = 0;
@@ -814,21 +812,9 @@ export class Room {
   }
 }
 
-export const musicCommand = new SlashCommandBuilder()
+export const musicShortcuts = new SlashCommandBuilder()
   .setName("music")
-  .setDescription("Музыка в голосовом канале")
-  .setContexts(0)
-  .addSubcommand((s) =>
-    s
-      .setName("file")
-      .setDescription("Воспроизвести прикреплённое аудио")
-      .addAttachmentOption((o) =>
-        o
-          .setName("audio")
-          .setDescription("MP3, WAV, FLAC, OGG или Opus до 32 МБ")
-          .setRequired(true),
-      ),
-  )
+  .setDescription("Музыка")
   .addSubcommand((s) =>
     s
       .setName("play")
@@ -843,70 +829,14 @@ export const musicCommand = new SlashCommandBuilder()
         o.setName("next").setDescription("Вставить сразу после текущего трека"),
       ),
   )
+  .addSubcommand((s) => s.setName("queue").setDescription(controls.queue));
+export const musicCommand = new SlashCommandBuilder()
+  .setName("music")
+  .setDescription("Музыка в голосовом канале")
+  .setContexts(0)
   .addSubcommand((s) =>
-    s
-      .setName("playlist")
-      .setDescription("Добавить плейлист")
-      .addStringOption((o) =>
-        o.setName("name").setDescription("Название").setRequired(true),
-      ),
+    s.setName("panel").setDescription("Обновить панель проигрывателя"),
   );
-for (const [id, label] of [
-  ["panel", "Обновить панель проигрывателя"],
-  ["restore", "Восстановить очередь"],
-])
-  musicCommand.addSubcommand((s) => s.setName(id).setDescription(label));
-for (const [action, label] of Object.entries(controls))
-  musicCommand.addSubcommand((s) => s.setName(action).setDescription(label));
-for (const action of ["volume", "seek"])
-  musicCommand.addSubcommand((s) =>
-    s
-      .setName(action)
-      .setDescription(action === "volume" ? "Громкость" : "Перемотка")
-      .addIntegerOption((o) =>
-        o
-          .setName("value")
-          .setDescription(
-            action === "volume" ? "Проценты" : "Позиция в секундах",
-          )
-          .setRequired(true)
-          .setMinValue(0)
-          .setMaxValue(action === "volume" ? 100 : 3599),
-      ),
-  );
-musicCommand.addSubcommand((s) =>
-  s
-    .setName("search")
-    .setDescription("Выбрать видео из результатов YouTube")
-    .addStringOption((o) =>
-      o.setName("query").setDescription("Название").setRequired(true),
-    ),
-);
-musicCommand.addSubcommand((s) =>
-  s
-    .setName("edit")
-    .setDescription("Изменить очередь")
-    .addStringOption((o) =>
-      o
-        .setName("mode")
-        .setDescription("Действие")
-        .setRequired(true)
-        .addChoices(
-          { name: "Очистить", value: "clear" },
-          { name: "Удалить", value: "delete" },
-          { name: "Переместить", value: "move" },
-        ),
-    )
-    .addIntegerOption((o) =>
-      o
-        .setName("number")
-        .setDescription("Номер трека в очереди")
-        .setMinValue(1),
-    )
-    .addIntegerOption((o) =>
-      o.setName("to").setDescription("Новый номер трека").setMinValue(1),
-    ),
-);
 musicCommand.addSubcommand((s) =>
   s
     .setName("library")
@@ -954,7 +884,15 @@ export async function syncMusic(commands: ApplicationCommandManager) {
   else if (cmd.description !== musicCommand.description)
     throw Error("Команда /music уже занята.");
   else await syncOptions(cmd, musicCommand.toJSON().options);
-  await syncShortcuts(commands, list.values(), musicCommand, true);
+  await syncShortcuts(commands, list.values(), musicShortcuts, true);
+  for (const old of list.values()) {
+    if (
+      old.type === 1 &&
+      ["skip", "stop", "volume"].includes(old.name) &&
+      old.description.endsWith(" · DBM /music")
+    )
+      await old.delete();
+  }
 }
 
 export class Music {

@@ -109,6 +109,24 @@ export function effective(c: Config, id: string): Rule {
 }
 export function validate(c: Config, items: Item[]) {
   const keys = new Set([
+    // Older configurations can still restrict player buttons.
+    ...[
+      "file",
+      "playlist",
+      "restore",
+      "previous",
+      "loop",
+      "pause",
+      "resume",
+      "skip",
+      "shuffle",
+      "repeat",
+      "stop",
+      "volume",
+      "seek",
+      "search",
+      "edit",
+    ].map((a) => "music " + a),
     "*",
     ...items.flatMap((i) => [i.id, "@" + category(i.id)]),
   ]);
@@ -206,4 +224,9 @@ export function validate(c: Config, items: Item[]) {
         throw Error("Конфликт унаследованных правил · /" + item.id);
   }
   return c;
+}
+
+// Stored rules and usage history keep their original group keys.
+export function commandLabel(id: string) {
+  return "/" + id.replace(/^mod |^music (?=play$|queue$)/, "");
 }
