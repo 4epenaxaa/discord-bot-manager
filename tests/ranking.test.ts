@@ -253,6 +253,7 @@ test("Новая награда выдаётся на пороге и выше, 
   const granted: string[] = [],
     checked: string[] = [];
   const g: Guild = {
+    commands: { fetch: async () => [], create: async () => {} },
     roles: { cache: new Map([[role.id, role]]) },
     members: {
       fetch: async (id: string) => {

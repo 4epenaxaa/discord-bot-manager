@@ -1,3 +1,4 @@
+import { receivedOptions } from "./receivedOptions";
 import { EventEmitter } from "node:events";
 import { setImmediate as pause } from "node:timers/promises";
 import { type Client, Events, ChannelType } from "discord.js";
@@ -362,4 +363,130 @@ test("New commands registered in access control", () => {
     "invites top",
   ])
     assert.ok(registry.some((x) => x.id === id));
+});
+
+test("/role регистрируется без сохранения участников при запуске и добавлении бота", async () => {
+  const { db, h, g } = setup();
+  const created: string[] = [];
+  const client = Object.assign(new EventEmitter(), {
+    user: { id: "bot" },
+    isReady: () => true,
+    guilds: { cache: new Map([[g.id, g]]) },
+  });
+  const guild = (id: string) => {
+    const commands: { name: string; type: number; description: string }[] = [];
+    return {
+      id,
+      client,
+      available: true,
+      commands: {
+        fetch: async () => commands,
+        create: async (b: {
+          toJSON(): {
+            name: string;
+            description: string;
+            options?: import("discord.js").APIApplicationCommandOption[];
+          };
+          name: string;
+        }) => {
+          const data = b.toJSON();
+          const stored = {
+            ...data,
+            type: 1,
+            options: receivedOptions(data.options),
+          };
+          commands.push(stored);
+          created.push(id + ":" + b.name);
+        },
+      },
+    };
+  };
+  Object.assign(g, guild(g.id));
+  const service = attachPeople(client as unknown as Client, h, 1, assert.fail);
+  try {
+    client.emit(Events.ClientReady);
+    await pause();
+    const added = guild("second");
+    client.emit(Events.GuildCreate, added);
+    await pause();
+    client.emit(Events.GuildAvailable, added);
+    await pause();
+    assert.deepEqual(created, ["g:role", "second:role"]);
+  } finally {
+    service.stop();
+    db.close();
+  }
+});
+
+import { attachModeration } from "../desktop/moderation";
+import { attachRanking } from "../desktop/ranking";
+import { attachStatsCommands } from "../desktop/statsCommands";
+
+test("Регистрация команд модулей при запуске, входе на сервер и восстановлении связи", async () => {
+  const { db, h, g } = setup();
+  const client = Object.assign(new EventEmitter(), {
+    user: { id: "bot" },
+    isReady: () => false,
+    guilds: { cache: new Map([[g.id, g]]) },
+  }) as unknown as Client;
+  const logs: string[] = [];
+  const log = (msg: string) => logs.push(msg);
+  const names = [
+    "ban",
+    "kick",
+    "warn",
+    "clear",
+    "timeout",
+    "untimeout",
+    "mute",
+    "unmute",
+    "voicemute",
+    "voiceunmute",
+    "mod",
+    "userinfo",
+    "rank",
+    "top",
+    "banner",
+    "level",
+    "xp",
+    "stats",
+  ].sort();
+  const created: string[] = [];
+  let enabled = true;
+  const history = {
+    scope: () => ({
+      policy: () => ({ enabled }),
+      modules: () => ({ ranking: { enabled }, stats: { enabled } }),
+    }),
+  } as unknown as typeof h;
+  Object.assign(g, {
+    client,
+    available: true,
+    commands: {
+      fetch: async () => [],
+      create: async (b: { name: string }) => created.push(b.name),
+    },
+  });
+  const stopMod = attachModeration(client, history, 1, log);
+  const stopRank = attachRanking(client, history, 1, log);
+  attachStatsCommands(client, history, 1, log);
+  try {
+    for (const event of [
+      Events.ClientReady,
+      Events.GuildCreate,
+      Events.GuildAvailable,
+    ]) {
+      (client as unknown as EventEmitter).emit(event, g);
+      await pause();
+      assert.deepEqual(created.splice(0).sort(), names, logs.join(", "));
+    }
+    enabled = false;
+    client.emit(Events.GuildAvailable, g);
+    await pause();
+    assert.deepEqual(created, []);
+  } finally {
+    stopMod();
+    stopRank();
+    db.close();
+  }
 });

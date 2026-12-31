@@ -1,3 +1,5 @@
+import { onCommandGuild } from "./commandGuild";
+import { syncOptions } from "./syncOptions";
 import { listen, outcome, publicResponse } from "./interaction";
 import { channel as levelChannel } from "./community";
 import { custom } from "./studioModules";
@@ -122,6 +124,7 @@ export async function syncRanking(g: Guild, on: boolean) {
     );
   for (const { command, match } of pairs) {
     if (on && !match) await g.commands.create(command);
+    if (on && match) await syncOptions(match, command.toJSON().options);
     if (!on && match?.description === command.description) await match.delete();
   }
 }
@@ -144,7 +147,7 @@ export async function configureRanking(
         throw Error("Роль награды больше недоступна.");
     }
   const previous = scope.modules().ranking;
-  if (r.enabled !== previous.enabled) await syncRanking(g, r.enabled);
+  if (r.enabled || previous.enabled) await syncRanking(g, r.enabled);
   if (photo !== undefined) scope.photo(photo);
   scope.saveModules(
     { ...scope.modules(), ranking: r },
@@ -448,15 +451,15 @@ export function attachRanking(
   client.on(Events.ShardDisconnect, stopAll);
   client.on(Events.GuildDelete, (g) => stopGuild(g.id));
   client.on(Events.GuildUnavailable, (g) => stopGuild(g.id));
-  client.once(Events.ClientReady, (ready) => {
-    for (const g of ready.guilds.cache.values()) {
+  const unregister = onCommandGuild(
+    client,
+    async (g) => {
       sample(g);
-      if (scopeOf(g).modules().ranking.enabled)
-        void syncRanking(g, true).catch(() =>
-          log("Не удалось обновить команды рейтинга · " + g.name),
-        );
-    }
-  });
+      if (scopeOf(g).modules().ranking.enabled) await syncRanking(g, true);
+    },
+    log,
+    "команды рейтинга",
+  );
   const timer = setInterval(() => {
     if (client.isReady())
       for (const g of client.guilds.cache.values()) sample(g);
@@ -582,6 +585,7 @@ export function attachRanking(
     }
   });
   return () => {
+    unregister();
     stopped = true;
     clearInterval(timer);
     stopAll();

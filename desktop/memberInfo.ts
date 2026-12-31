@@ -1,3 +1,4 @@
+import { syncOptions } from "./syncOptions";
 import {
   ActionRowBuilder,
   ButtonBuilder,
@@ -20,7 +21,11 @@ export const infoCommand = new SlashCommandBuilder()
 export async function syncInfo(g: Guild, on: boolean) {
   const list = await g.commands.fetch();
   const cmd = list.find((c) => c.type === 1 && c.name === "userinfo");
-  if (cmd && cmd.description !== infoCommand.description) return;
+  if (cmd && cmd.description !== infoCommand.description) {
+    if (on) throw Error("Команда /userinfo уже занята.");
+    return;
+  }
+  if (on && cmd) await syncOptions(cmd, infoCommand.toJSON().options);
   if (on && !cmd) await g.commands.create(infoCommand);
   if (!on && cmd) await cmd.delete();
 }
@@ -34,6 +39,7 @@ export function rightFor(action: string): Right {
     case "history":
     case "warnings":
       return "history";
+    case "voicemute":
     case "mute":
     case "timeout":
       return "timeout";

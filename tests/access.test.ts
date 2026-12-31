@@ -340,7 +340,7 @@ for (const schema of [musicSchema, statsSchema]) {
           edits++;
         },
       };
-      const commands = { fetch: async () => [item] };
+      const commands = { fetch: async () => [item], create: async () => {} };
       const run = () =>
         schema.name === "music"
           ? syncMusic(commands as unknown as ApplicationCommandManager)

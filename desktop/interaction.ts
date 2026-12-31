@@ -1,3 +1,4 @@
+import { shortcutGroup } from "./shortcuts";
 import { Events, type Client, type Interaction } from "discord.js";
 type Handler = (i: Interaction) => Promise<void>;
 export type Gate = (i: Interaction, fn: Handler) => Promise<void>;
@@ -29,7 +30,7 @@ export function listen(client: Client, group: string, fn: Handler) {
   client.on(Events.InteractionCreate, (i) => {
     let key = "";
     if (i.isChatInputCommand()) {
-      const n = i.commandName;
+      const n = shortcutGroup(i.commandName) ?? i.commandName;
       key = ["banner", "level", "xp", "rank", "top"].includes(n)
         ? "rank"
         : n === "userinfo"

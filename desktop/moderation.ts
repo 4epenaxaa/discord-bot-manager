@@ -1,3 +1,12 @@
+import { shortcutGroup, syncShortcuts } from "./shortcuts";
+import {
+  textMute,
+  expireTextMutes,
+  setupMuteChannel,
+  voiceMute,
+} from "./mutes";
+import { onCommandGuild } from "./commandGuild";
+import { syncOptions } from "./syncOptions";
 import { listen, outcome } from "./interaction";
 import {
   syncInfo,
@@ -25,8 +34,11 @@ import type { Policy } from "../shared/bot";
 
 export const actions = {
   raid: ["Переключить защиту от рейда", P.ManageGuild],
-  mute: ["Ограничить общение", P.ModerateMembers],
-  unmute: ["Снять тайм-аут", P.ModerateMembers],
+  mute: ["Запретить отправку сообщений", P.ModerateMembers],
+  unmute: ["Снять текстовый мут", P.ModerateMembers],
+  voicemute: ["Отключить микрофон", P.MuteMembers],
+  voiceunmute: ["Снять голосовой мут", P.MuteMembers],
+  untimeout: ["Снять тайм-аут", P.ModerateMembers],
   unwarn: ["Снять предупреждение по номеру", P.ModerateMembers],
   clearwarns: ["Снять все предупреждения", P.ModerateMembers],
   warnings: ["Активные предупреждения", P.ModerateMembers],
@@ -97,13 +109,13 @@ for (const [name, [label]] of Object.entries(actions)) {
         o
           .setName("минуты")
           .setDescription(
-            name === "ban"
+            name !== "timeout"
               ? "Минуты. Без значения — навсегда"
               : "Длительность в минутах",
           )
           .setMinValue(1)
           .setMaxValue(40320)
-          .setRequired(name !== "ban"),
+          .setRequired(name === "timeout"),
       );
     sub.addStringOption((o) =>
       o
@@ -126,21 +138,15 @@ export async function syncCommand(guild: Guild, enabled: boolean) {
   if (enabled && !existing) await guild.commands.create(definition);
   if (!enabled && existing) await existing.delete();
 
-  if (
-    enabled &&
-    existing &&
-    (!existing.options.some((sub) => sub.name === "raid") ||
-      existing.options.some(
-        (sub) =>
-          "options" in sub &&
-          sub.options?.some(
-            (o) =>
-              o.name === "reason" ||
-              (o.name === "причина" && "required" in o && o.required),
-          ),
-      ))
-  )
-    await existing.edit(definition);
+  if (enabled && existing)
+    await syncOptions(existing, definition.toJSON().options);
+  await syncShortcuts(
+    guild.commands,
+    commands.values(),
+    definition,
+    enabled,
+    (n) => actions[n as keyof typeof actions][1],
+  );
 }
 export async function configure(guild: Guild, scope: Scope, next: Policy) {
   if (
@@ -199,6 +205,7 @@ export const permissionNames = new Map<bigint, string>([
   [P.ManageMessages, "Управлять сообщениями"],
   [P.ReadMessageHistory, "Читать историю сообщений"],
   [P.ViewChannel, "Просматривать каналы"],
+  [P.MuteMembers, "Отключать микрофон"],
   [P.ModerateMembers, "Модерировать участников"],
   [P.ManageChannels, "Управлять каналами"],
   [P.ManageGuild, "Управлять сервером"],
@@ -206,6 +213,9 @@ export const permissionNames = new Map<bigint, string>([
   [P.KickMembers, "Исключать участников"],
   [P.BanMembers, "Банить участников"],
 ]);
+export function botRight(action: string, p: bigint) {
+  return action === "mute" || action === "unmute" ? P.ManageRoles : p;
+}
 export function permissionError(
   i: Pick<
     ChatInputCommandInteraction<"cached">,
@@ -213,6 +223,7 @@ export function permissionError(
   >,
   permission: bigint,
   localOnly = false,
+  botPermission = permission,
 ) {
   const missing = [];
   const label = (p: bigint) => "«" + permissionNames.get(p) + "»";
@@ -221,7 +232,7 @@ export function permissionError(
   const required =
     permission === P.ManageMessages
       ? [permission, P.ReadMessageHistory, P.ViewChannel]
-      : [permission];
+      : [botPermission];
   const absent = localOnly
     ? []
     : required.filter((p) => !i.appPermissions.has(p));
@@ -241,12 +252,20 @@ export async function applyCommand(
   };
   const policy = scope.policy();
   if (!policy.enabled) return reject("Модерация выключена.");
-  const action = i.options.getSubcommand();
+  const action =
+    shortcutGroup(i.commandName) === "mod"
+      ? i.commandName
+      : i.options.getSubcommand();
   if (!Object.hasOwn(actions, action)) return "Неизвестная команда.";
   const permission = actions[action as keyof typeof actions][1];
   if (!allowed(policy, rightFor(action), i.member))
     return "Эта роль не может использовать команду.";
-  const denied = permissionError(i, permission, localRecords.has(action));
+  const denied = permissionError(
+    i,
+    permission,
+    localRecords.has(action),
+    botRight(action, permission),
+  );
   if (denied) return reject(denied);
   const reason =
     (i.options.getString("причина") ?? i.options.getString("reason"))?.trim() ||
@@ -355,11 +374,41 @@ export async function applyCommand(
     i.options.getInteger("минуты") ?? i.options.getInteger("minutes");
   if (minutes !== null && (minutes < 1 || minutes > 40320))
     return reject("Недопустимая длительность.");
+  if (["mute", "unmute", "voicemute", "voiceunmute"].includes(action)) {
+    const result =
+      action === "mute" || action === "unmute"
+        ? await textMute(
+            target,
+            scope,
+            action === "mute",
+            minutes ?? 0,
+            auditReason,
+          )
+        : await voiceMute(
+            target,
+            i.member,
+            action === "voicemute",
+            auditReason,
+          );
+    if (!result.ok) return reject(result.message);
+    scope.record({
+      ...entry,
+      action:
+        action === "mute"
+          ? "textmute"
+          : action === "unmute"
+            ? "textunmute"
+            : action,
+      target: user,
+      expires: minutes ? Date.now() + minutes * 60000 : null,
+    });
+    return result.message;
+  }
   return punish(
     i.guild,
     scope,
     {
-      action: (action === "mute" ? "timeout" : action) as MemberAction,
+      action: (action === "untimeout" ? "unmute" : action) as MemberAction,
       user,
       reason,
       minutes: minutes ?? 0,
@@ -437,7 +486,7 @@ export function attachModeration(
     if (
       !i.isChatInputCommand() ||
       !i.inCachedGuild() ||
-      i.commandName !== "mod"
+      (i.commandName !== "mod" && shortcutGroup(i.commandName) !== "mod")
     )
       return;
     try {
@@ -456,12 +505,22 @@ export function attachModeration(
       log("Не удалось ответить на /mod");
     }
   });
+  client.on(Events.ChannelCreate, (c) => {
+    void setupMuteChannel(
+      c,
+      history.scope(project, c.guild.client.user.id, c.guild.id),
+    ).catch(() => log("Проверьте права роли текстового мута · " + c.name));
+  });
   let running = false;
   async function tick() {
     if (!client.isReady() || running) return;
     running = true;
     try {
       for (const guild of client.guilds.cache.values()) {
+        await expireTextMutes(
+          guild,
+          history.scope(project, client.user.id, guild.id),
+        ).catch(() => log("Не удалось снять текстовый мут · " + guild.name));
         await expire(
           guild,
           history.scope(project, client.user.id, guild.id),
@@ -471,21 +530,24 @@ export function attachModeration(
       running = false;
     }
   }
-  client.once(Events.ClientReady, async (ready) => {
-    void tick();
-    for (const guild of ready.guilds.cache.values()) {
-      const scope = history.scope(project, ready.user.id, guild.id);
-      if (scope.policy().enabled)
-        try {
-          await syncCommand(guild, true);
-          await syncInfo(guild, true);
-          log("Команда /mod готова · " + guild.name);
-        } catch {
-          log("Не удалось обновить /mod · " + guild.name);
-        }
-    }
-  });
+  client.once(Events.ClientReady, () => void tick());
+  const unregister = onCommandGuild(
+    client,
+    async (guild) => {
+      if (
+        !history.scope(project, guild.client.user.id, guild.id).policy().enabled
+      )
+        return;
+      await Promise.all([syncCommand(guild, true), syncInfo(guild, true)]);
+      log("Команды /mod и /userinfo готовы · " + guild.name);
+    },
+    log,
+    "/mod и /userinfo",
+  );
   const timer = setInterval(tick, 30000);
   timer.unref();
-  return () => clearInterval(timer);
+  return () => {
+    unregister();
+    clearInterval(timer);
+  };
 }

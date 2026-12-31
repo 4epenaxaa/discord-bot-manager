@@ -1,3 +1,4 @@
+import { receivedOptions } from "./receivedOptions";
 import { saveEntry, importAudit } from "../desktop/audit";
 import { PermissionFlagsBits as P, PermissionsBitField } from "discord.js";
 import test from "node:test";
@@ -20,7 +21,7 @@ import { join } from "node:path";
 test("Права, подкоманды и иерархия", () => {
   const json = definition.toJSON();
   assert.equal(json.default_member_permissions, "0");
-  assert.equal(json.options?.length, 16);
+  assert.equal(json.options?.length, 19);
   assert.equal(higherRole(false, 0, false, false), false);
   assert.equal(higherRole(true, 1, true, false), false);
   assert.equal(higherRole(true, 1, false, true), false);
@@ -184,12 +185,16 @@ test("Обновление старой /mod и порядок обязател�
     },
   };
   const guild = {
-    commands: { fetch: async () => ({ find: () => command }) },
+    commands: {
+      fetch: async () => ({ find: () => command, values: () => [] }),
+      create: async () => {},
+    },
   } as unknown as Guild;
   await syncCommand(guild, true);
   assert.equal(edits, 1);
-  command.options = definition.toJSON()
-    .options as unknown as typeof command.options;
+  command.options = receivedOptions(
+    definition.toJSON().options,
+  ) as unknown as typeof command.options;
   await syncCommand(guild, true);
   assert.equal(edits, 1);
 });
@@ -628,7 +633,7 @@ test("История наказаний исключает XP, роли и пр�
   assert.ok(scope.recent().some((x) => x.action === "xp"));
   const text = historyText(scope, "u", false);
   assert.match(text, /Предупреждение/);
-  assert.match(text, /Мут снят/);
+  assert.match(text, /Тайм-аут снят/);
   assert.equal(text.split("\n").length, 2);
   assert.equal(historyText(scope, "other", false), "Наказаний нет.");
   assert.equal(historyText(scope, "u", true).split("\n").length, 1);
@@ -716,3 +721,127 @@ for (const k of Object.keys(filterSamples) as Filter[]) {
     }
   });
 }
+
+import { commandId } from "../desktop/gate";
+import { shortcuts } from "../desktop/shortcuts";
+import { syncMusic } from "../desktop/music";
+import {
+  textMute,
+  voiceMute,
+  expireTextMutes,
+  setupMuteChannel,
+} from "../desktop/mutes";
+
+test("Короткие команды наследуют идентификаторы правил и параметры", async () => {
+  for (const [group, names] of Object.entries(shortcuts)) {
+    for (const name of names) {
+      assert.equal(
+        commandId({
+          isChatInputCommand: () => true,
+          commandName: name,
+        } as unknown as ChatInputCommandInteraction),
+        group + " " + name,
+      );
+    }
+  }
+  const created = new Map<string, any>();
+  const manager = {
+    fetch: async () => [],
+    create: async (c: any) => created.set(c.name, c),
+  };
+  await syncMusic(manager as unknown as Parameters<typeof syncMusic>[0]);
+  await syncCommand({ commands: manager } as unknown as Guild, true);
+  assert.deepEqual(
+    [...created.keys()].sort(),
+    ["mod", "music", ...shortcuts.mod, ...shortcuts.music].sort(),
+  );
+  assert.equal(created.get("play").options[0].name, "query");
+  assert.equal(created.get("ban").defaultMemberPermissions, P.BanMembers);
+  assert.equal(
+    created.get("voicemute").defaultMemberPermissions,
+    P.MuteMembers,
+  );
+  assert.equal(created.get("mute").options[1].required, false);
+  assert.equal(created.get("timeout").options[1].required, true);
+});
+
+test("Текстовая роль, голос и тайм-аут независимы, временная роль снимается по сроку", async (t) => {
+  const db = new Store(":memory:");
+  t.after(() => db.close());
+  db.execute({ type: "create", name: "Test" });
+  const s = db.credentials.history.scope(1, "bot", "g");
+  let now = Date.now();
+  t.mock.method(Date, "now", () => now);
+  const permissions = new PermissionsBitField([P.MuteMembers, P.ViewChannel]);
+  const role = {
+    id: "r",
+    editable: true,
+    permissions: new PermissionsBitField(),
+  };
+  let writes = 0;
+  const channel = {
+    name: "chat",
+    isThread: () => false,
+    isTextBased: () => true,
+    permissionsFor: () => permissions,
+    permissionOverwrites: {
+      cache: new Map(),
+      edit: async (_: unknown, block: Record<string, boolean>) => {
+        assert.equal(block.SendMessages, false);
+        assert.equal(block.SendMessagesInThreads, false);
+        assert.equal(block.Speak, undefined);
+        writes++;
+      },
+    },
+  };
+  const held = new Set<string>();
+  const voice = {
+    channel,
+    serverMute: false,
+    setMute: async (on: boolean) => {
+      voice.serverMute = on;
+    },
+  };
+  const guild = {
+    available: true,
+    roles: { cache: new Map([["r", role]]), create: async () => role },
+    channels: { cache: new Map([["c", channel]]) },
+    members: {
+      me: { permissionsIn: () => permissions },
+      fetch: async (): Promise<unknown> => member,
+    },
+  };
+  const member = {
+    id: "u",
+    guild,
+    permissions,
+    voice,
+    roles: {
+      cache: held,
+      add: async () => held.add("r"),
+      remove: async () => held.delete("r"),
+    },
+  } as unknown as import("discord.js").GuildMember;
+  assert.ok((await textMute(member, s, true, 1, "test")).ok);
+  assert.ok(held.has("r"));
+  await setupMuteChannel(
+    { ...channel, guild } as unknown as import("discord.js").GuildChannel,
+    s,
+  );
+  assert.equal(writes, 2);
+  assert.ok((await voiceMute(member, member, true, "test")).ok);
+  await expireTextMutes(guild as unknown as Guild, s);
+  assert.ok(held.has("r"));
+  now += 61000;
+  await expireTextMutes(guild as unknown as Guild, s);
+  assert.ok(!held.has("r"));
+  assert.ok(voice.serverMute);
+  assert.ok((await textMute(member, s, true, 0, "test")).ok);
+  assert.ok((await voiceMute(member, member, false, "test")).ok);
+  assert.ok(held.has("r"));
+  assert.ok((await textMute(member, s, false, 0, "test")).ok);
+  assert.equal(held.size, 0);
+  permissions.remove(P.MuteMembers);
+  assert.equal((await voiceMute(member, member, true, "test")).ok, false);
+  assert.equal(voice.serverMute, false);
+});

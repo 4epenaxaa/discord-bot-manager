@@ -6,7 +6,7 @@ import {
 import type { MusicStatus } from "../shared/music";
 import { effective, type Config, category } from "../shared/access";
 import { progress } from "../shared/ranking";
-import { actions, permissionNames, localRecords } from "./moderation";
+import { botRight, actions, permissionNames, localRecords } from "./moderation";
 import { allowed, rightFor } from "./memberInfo";
 import type { Scope } from "./history";
 export function evaluate(
@@ -93,22 +93,23 @@ export function evaluate(
         Object.keys(P).find((k) => P[k as keyof typeof P] === required),
       !!required && !!perms?.has(required),
     );
+    const needed = required && botRight(action, required);
     if (!localRecords.has(action))
       check(
         "bot",
         "/mod " +
           action +
           " · В Discord проверьте права бота «" +
-          permissionNames.get(required) +
+          permissionNames.get(needed) +
           "»" +
           (required === P.ManageMessages
             ? " и «Читать историю сообщений»"
             : ""),
         !!required &&
           !!bot?.has(
-            required === P.ManageMessages
+            needed === P.ManageMessages
               ? [required, P.ReadMessageHistory]
-              : required,
+              : needed,
           ),
       );
   }

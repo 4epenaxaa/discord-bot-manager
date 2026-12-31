@@ -163,7 +163,7 @@ CREATE INDEX IF NOT EXISTS cases_by_member ON cases_log(project,bot,guild,target
       counts(target: string) {
         const row = db
           .prepare(
-            "SELECT count(CASE WHEN action IN ('timeout','auto') THEN 1 END) AS mutes,count(CASE WHEN action='ban' THEN 1 END) AS bans FROM cases_log WHERE project=? AND bot=? AND guild=? AND target=?",
+            "SELECT count(CASE WHEN action IN ('timeout','auto','textmute','voicemute') THEN 1 END) AS mutes,count(CASE WHEN action='ban' THEN 1 END) AS bans FROM cases_log WHERE project=? AND bot=? AND guild=? AND target=?",
           )
           .get(...key, target);
         return { mutes: Number(row?.mutes), bans: Number(row?.bans) };

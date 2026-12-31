@@ -1,3 +1,4 @@
+import { shortcutGroup } from "./shortcuts";
 import { createHash } from "node:crypto";
 import type { MusicStatus } from "../shared/music";
 import type { Guild, Client, Interaction } from "discord.js";
@@ -27,6 +28,8 @@ function denial(check: { code: string; name: string }) {
   return "Не пройдена проверка «" + check.name + "».";
 }
 export function commandId(i: Interaction) {
+  if (i.isChatInputCommand() && shortcutGroup(i.commandName))
+    return shortcutGroup(i.commandName) + " " + i.commandName;
   if (i.isChatInputCommand())
     return [i.commandName, i.options.getSubcommand(false)]
       .filter(Boolean)
@@ -159,7 +162,7 @@ export function installGate(
       if (
         r.confirm &&
         i.isChatInputCommand() &&
-        /^(mod (clear|ban|kick|raid|lock|unlock|timeout|mute|slowmode|clearwarns|unban|unmute|unwarn|warn)|role (give|remove|temp|extend)|level |xp )/.test(
+        /^(mod (clear|ban|kick|raid|lock|unlock|timeout|untimeout|voicemute|voiceunmute|mute|slowmode|clearwarns|unban|unmute|unwarn|warn)|role (give|remove|temp|extend)|level |xp )/.test(
           id,
         )
       ) {

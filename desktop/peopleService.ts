@@ -1,3 +1,5 @@
+import { onCommandGuild } from "./commandGuild";
+import { syncOptions } from "./syncOptions";
 import {
   Events,
   type Client,
@@ -148,15 +150,17 @@ export function validatePeople(g: Guild, s: Scope, c: Settings) {
     panelBody(g, s, p);
   }
 }
-async function sync(g: Guild, c: Settings) {
+async function sync(g: Guild, c?: Settings) {
   const commands = await g.commands.fetch();
   for (const b of [roleCommand, inviteCommand]) {
+    if (b === inviteCommand && !c) continue;
     const existing = commands.find((x) => x.name === b.name && x.type === 1);
     if (existing && existing.description !== b.description)
       throw Error("Команда занята · /" + b.name);
-    if (b === inviteCommand && !c.track) {
+    if (b === inviteCommand && !c?.track) {
       if (existing) await existing.delete();
     } else if (!existing) await g.commands.create(b);
+    else await syncOptions(existing, b.toJSON().options);
   }
 }
 export function attachPeople(
@@ -254,21 +258,22 @@ export function attachPeople(
   }
   const timer = setInterval(() => void tick(), 5000);
   timer.unref();
-  client.once(Events.ClientReady, () => {
-    for (const g of client.guilds.cache.values()) {
+  const unregister = onCommandGuild(
+    client,
+    async (g) => {
       const s = scope(g);
-      if (!s.state("people17")) continue;
-      const c = settings(s);
-      if (c.track) void prime(g);
-      void sync(g, c).catch(() =>
-        log("Проверьте регистрацию /role и /invites"),
-      );
-    }
-    void tick();
-  });
+      const c = s.state("people17") ? settings(s) : undefined;
+      if (c?.track) void prime(g);
+      await sync(g, c);
+    },
+    log,
+    "/role и /invites",
+  );
+  client.once(Events.ClientReady, () => void tick());
   return {
     stop() {
       stopped = true;
+      unregister();
       clearInterval(timer);
     },
     async execute(g: Guild, t: Task): Promise<Page> {

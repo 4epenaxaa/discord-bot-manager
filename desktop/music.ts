@@ -1,3 +1,4 @@
+import { syncShortcuts } from "./shortcuts";
 import { syncOptions } from "./syncOptions";
 import { migrateLibrary, library, videoURL } from "./musicLibrary";
 import { migratePlays, plays } from "./musicHistory";
@@ -947,13 +948,13 @@ musicCommand.addSubcommand((s) =>
     ),
 );
 export async function syncMusic(commands: ApplicationCommandManager) {
-  const cmd = (await commands.fetch()).find(
-    (c) => c.type === 1 && c.name === musicCommand.name,
-  );
-  if (!cmd) return commands.create(musicCommand);
-  if (cmd.description !== musicCommand.description)
+  const list = await commands.fetch();
+  const cmd = list.find((c) => c.type === 1 && c.name === musicCommand.name);
+  if (!cmd) await commands.create(musicCommand);
+  else if (cmd.description !== musicCommand.description)
     throw Error("Команда /music уже занята.");
-  await syncOptions(cmd, musicCommand.toJSON().options);
+  else await syncOptions(cmd, musicCommand.toJSON().options);
+  await syncShortcuts(commands, list.values(), musicCommand, true);
 }
 
 export class Music {

@@ -1,3 +1,4 @@
+import { shortcutGroup } from "./shortcuts";
 import { listen, outcome } from "./interaction";
 import {
   ActionRowBuilder,
@@ -227,7 +228,8 @@ export class MusicUI {
       if (!e.inCachedGuild()) return;
       if (
         e.isChatInputCommand()
-          ? e.commandName !== "music"
+          ? e.commandName !== "music" &&
+            shortcutGroup(e.commandName) !== "music"
           : !(e.isButton() || e.isStringSelectMenu()) ||
             !e.customId.startsWith("dbmusic:")
       )
@@ -251,7 +253,11 @@ export class MusicUI {
     const owner = { id: e.user.id, name: e.member.displayName };
     const slash = e.isChatInputCommand() ? e : undefined;
     const [action, arg] = e.isChatInputCommand()
-      ? [e.options.getSubcommand()]
+      ? [
+          shortcutGroup(e.commandName) === "music"
+            ? e.commandName
+            : e.options.getSubcommand(),
+        ]
       : e.customId.split(":").slice(1);
     const reply = async (content: string) => {
       const body = {

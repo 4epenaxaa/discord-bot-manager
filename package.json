@@ -16,7 +16,7 @@
   "name": "discord-bot-manager",
   "license": "GPL-3.0-only",
   "productName": "Discord Bot Manager",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "dist/desktop/main.js",
   "scripts": {
     "bench:performance": "npm run build && node --expose-gc tests/performance27.cjs",

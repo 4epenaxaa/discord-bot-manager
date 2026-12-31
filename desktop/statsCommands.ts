@@ -1,9 +1,9 @@
+import { onCommandGuild } from "./commandGuild";
 import { syncOptions } from "./syncOptions";
 import { listen, outcome, publicResponse } from "./interaction";
 import {
   SlashCommandBuilder,
   PermissionFlagsBits as P,
-  Events,
   MessageFlags,
   type Guild,
   type Client,
@@ -158,16 +158,14 @@ export function attachStatsCommands(
   log: (s: string) => void,
 ) {
   const scope = (g: Guild) => history.scope(project, g.client.user.id, g.id);
-  const register = (g: Guild) => {
-    if (scope(g).modules().stats?.enabled)
-      void syncStats(g, true).catch(() =>
-        log("Не удалось зарегистрировать /stats · " + g.name),
-      );
-  };
-  client.once(Events.ClientReady, (c) => {
-    for (const g of c.guilds.cache.values()) register(g);
-  });
-  client.on(Events.GuildCreate, register);
+  onCommandGuild(
+    client,
+    async (g) => {
+      if (scope(g).modules().stats?.enabled) await syncStats(g, true);
+    },
+    log,
+    "/stats",
+  );
   listen(client, "stats", async (i) => {
     if (
       !i.isChatInputCommand() ||
