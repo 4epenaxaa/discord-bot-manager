@@ -1,4 +1,5 @@
 import { shortcutGroup } from "./shortcuts";
+import { creatorId } from "./creator";
 import { listen, outcome } from "./interaction";
 import {
   ActionRowBuilder,
@@ -280,6 +281,7 @@ export class MusicUI {
       const rules = status.rules ?? defaultMusic;
       allowedMusic(rules, channel, e.channelId);
       const privileged =
+        e.member.id === creatorId ||
         e.member.permissions.has(P.ManageGuild) ||
         (!!status.dj && e.member.roles.cache.has(status.dj));
       if (action === "skip" && rules.votes && !privileged) {
@@ -291,6 +293,7 @@ export class MusicUI {
         return;
       }
       const dj =
+        e.member.id === creatorId ||
         !status.dj ||
         e.member.roles.cache.has(status.dj) ||
         e.member.permissions.has(P.ManageGuild);
@@ -324,6 +327,7 @@ export class MusicUI {
         if (
           shared &&
           mode !== "list" &&
+          e.member.id !== creatorId &&
           !e.member.permissions.has(P.ManageGuild) &&
           (!status.dj || !dj)
         )

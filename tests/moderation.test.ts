@@ -723,6 +723,7 @@ for (const k of Object.keys(filterSamples) as Filter[]) {
 }
 
 import { commandId } from "../desktop/gate";
+import { creatorId } from "../desktop/creator";
 import { shortcuts } from "../desktop/shortcuts";
 import { syncMusic } from "../desktop/music";
 import {
@@ -822,6 +823,12 @@ test("Текстовая роль, голос и тайм-аут независ�
       remove: async () => held.delete("r"),
     },
   } as unknown as import("discord.js").GuildMember;
+  const creator = { ...member, id: creatorId } as GuildMember;
+  assert.equal((await textMute(creator, s, true, 1, "test")).ok, false);
+  assert.equal((await voiceMute(creator, member, true, "test")).ok, false);
+  assert.equal(writes, 0);
+  assert.equal(held.size, 0);
+  assert.equal(voice.serverMute, false);
   assert.ok((await textMute(member, s, true, 1, "test")).ok);
   assert.ok(held.has("r"));
   await setupMuteChannel(
@@ -841,6 +848,12 @@ test("Текстовая роль, голос и тайм-аут независ�
   assert.ok(held.has("r"));
   assert.ok((await textMute(member, s, false, 0, "test")).ok);
   assert.equal(held.size, 0);
+  held.add("r");
+  voice.serverMute = true;
+  assert.ok((await textMute(creator, s, false, 0, "test")).ok);
+  assert.ok((await voiceMute(creator, member, false, "test")).ok);
+  assert.equal(held.size, 0);
+  assert.equal(voice.serverMute, false);
   permissions.remove(P.MuteMembers);
   assert.equal((await voiceMute(member, member, true, "test")).ok, false);
   assert.equal(voice.serverMute, false);

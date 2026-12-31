@@ -1,3 +1,5 @@
+import { creatorId } from "../desktop/creator";
+import { punish } from "../desktop/punishments";
 import test from "node:test";
 import { directoryFor } from "../desktop/directory";
 test("Справочник различает тёзок и типы каналов и восстанавливает сохранённые имена", async () => {
@@ -92,6 +94,31 @@ function setup() {
     evaluate(s, { rules: { ping: r } }, "ping", member, channel, now);
   return { db, s, h, check, member, channel, perms, g };
 }
+test("Личная сборка защищает только создателя и сохраняет проверки прав", async () => {
+  const { db, s, check, member } = setup();
+  try {
+    const rule = { roles: ["999999999999999999"] };
+    assert.equal(check(rule).failed?.code, "role");
+    Object.assign(member, { id: creatorId });
+    assert.ok(!check(rule).failed);
+    assert.equal(
+      check({ permissions: ["BanMembers"] }).failed?.code,
+      "permission",
+    );
+    for (const action of ["warn", "timeout", "kick", "ban"] as const)
+      await assert.rejects(
+        punish(
+          member.guild,
+          s,
+          { action, user: creatorId, reason: "test" },
+          user,
+        ),
+        /Создатель DBM/,
+      );
+  } finally {
+    db.close();
+  }
+});
 test("Модерация проверяет права бота отдельно для каждой операции", () => {
   const { s, db, member, channel, perms } = setup();
   try {

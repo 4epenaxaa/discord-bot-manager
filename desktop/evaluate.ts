@@ -1,3 +1,4 @@
+import { creatorId } from "./creator";
 import {
   type GuildMember,
   type GuildBasedChannel,
@@ -55,12 +56,15 @@ export function evaluate(
   check(
     "role",
     "Пользователь и роли вне запретов",
-    owner || (!matches(r.denyUsers, r.denyRoles) && !group(r.denyGroups)),
+    owner ||
+      m.id === creatorId ||
+      (!matches(r.denyUsers, r.denyRoles) && !group(r.denyGroups)),
   );
   check(
     "role",
     "Есть доступ по роли или ID",
     owner ||
+      m.id === creatorId ||
       !(r.groups?.length || r.users?.length || r.roles?.length) ||
       matches(r.users, r.roles) ||
       !!group(r.groups),
@@ -177,7 +181,10 @@ export function evaluate(
       check(
         "role",
         "Права DJ",
-        !music.dj || has([music.dj]) || m.permissions.has(P.ManageGuild),
+        m.id === creatorId ||
+          !music.dj ||
+          has([music.dj]) ||
+          m.permissions.has(P.ManageGuild),
       );
   }
   let wait = 0;

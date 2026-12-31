@@ -1,3 +1,4 @@
+import { creatorId } from "./creator";
 import {
   ActionRowBuilder,
   ButtonBuilder,
@@ -49,7 +50,7 @@ export async function publishCheck(g: Guild, s: Scope) {
   if (v.mode === "reaction") await msg.react("✅");
 }
 export async function beginCheck(m: GuildMember, s: Scope, v: Verify) {
-  if (v.mode === "off") return false;
+  if (m.id === creatorId || v.mode === "off") return false;
   const entry: Pending = {
     user: m.id,
     joined: m.joinedTimestamp ?? Date.now(),
@@ -123,6 +124,7 @@ export async function expireChecks(g: Guild, s: Scope, v: Verify) {
     20,
   )) {
     if (
+      p.user === creatorId ||
       p.requested ||
       p.joined + v.kick * 60000 > Date.now() ||
       approvals.get(g)?.has(p.user)

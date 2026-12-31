@@ -1,3 +1,4 @@
+import { creatorId } from "./creator";
 import { custom } from "./studioModules";
 import type { Guild, GuildMember } from "discord.js";
 import { randomUUID } from "node:crypto";
@@ -16,6 +17,11 @@ export async function punish(
   channel?: string,
 ): Promise<string> {
   const { action, user, minutes = 0 } = input;
+  if (
+    (user === creatorId || member?.id === creatorId) &&
+    ["warn", "timeout", "kick", "ban"].includes(action)
+  )
+    throw Error("Создатель DBM защищён от наказаний.");
   const policy = scope.policy();
   const reason = input.reason.trim() || "Причина не указана";
   if (

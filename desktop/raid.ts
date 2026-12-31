@@ -1,3 +1,4 @@
+import { creatorId } from "./creator";
 import { randomUUID } from "node:crypto";
 import type { Guild, GuildMember } from "discord.js";
 import type { Scope } from "./history";
@@ -94,7 +95,7 @@ export function raidGuard(log: (s: string) => void) {
   const joins = new JoinWindow();
   return async (m: GuildMember, scope: Scope) => {
     const r = scope.policy().raid;
-    if (m.user.bot || !r?.enabled) return false;
+    if (m.id === creatorId || m.user.bot || !r?.enabled) return false;
     const now = Date.now();
     if (Number(scope.state("raid") ?? 0) <= now) {
       if (joins.hit(m.guild.id, m.id, r, now))

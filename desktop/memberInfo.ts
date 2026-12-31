@@ -1,3 +1,4 @@
+import { creatorId } from "./creator";
 import { syncOptions } from "./syncOptions";
 import {
   ActionRowBuilder,
@@ -57,6 +58,7 @@ export function allowed(p: Options, right: Right, m: GuildMember) {
   const roles = p.access?.[right];
   return (
     !roles?.length ||
+    m.id === creatorId ||
     m.permissions.has(P.Administrator) ||
     roles.some((id) => m.roles.cache.has(id))
   );

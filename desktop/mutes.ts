@@ -1,3 +1,4 @@
+import { creatorId } from "./creator";
 import {
   PermissionFlagsBits as P,
   type Guild,
@@ -43,6 +44,8 @@ export async function textMute(
   minutes: number,
   reason: string,
 ) {
+  if (on && m.id === creatorId)
+    return fail("Создатель DBM защищён от наказаний.");
   const g = m.guild;
   if (busy.has(g))
     return fail("Роль мута обновляется. Повторите через несколько секунд.");
@@ -160,6 +163,8 @@ export async function voiceMute(
   on: boolean,
   reason: string,
 ) {
+  if (on && m.id === creatorId)
+    return fail("Создатель DBM защищён от наказаний.");
   const channel = m.voice.channel;
   if (!channel) return fail("Участник должен находиться в голосовом канале.");
   if (

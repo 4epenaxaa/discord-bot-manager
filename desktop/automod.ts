@@ -1,3 +1,4 @@
+import { creatorId } from "./creator";
 import { Client, Events, PermissionFlagsBits as P } from "discord.js";
 import { punish } from "./punishments";
 import { validIds } from "../shared/moderation";
@@ -277,6 +278,7 @@ export function attachAutomod(
     const member = m.member;
     if (
       !member ||
+      member.id === creatorId ||
       member.permissions.has(P.Administrator) ||
       r.users?.includes(member.id) ||
       r.roles.some((id) => member.roles.cache.has(id))
